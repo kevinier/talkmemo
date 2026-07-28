@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>回忆详情</title>
+    <style id="theme-vars">
+/* Brand CSS — 回忆录 App (iOS)
+   Tone: warm humanist / literary memoir
+   Palette: terracotta + warm cream + ink
+*/
+:root {
+  /* Primary scale — terracotta */
+  --memoir-primary-50: #fbf3ee;
+  --memoir-primary-100: #f5e2d6;
+  --memoir-primary-200: #ecc6b0;
+  --memoir-primary-300: #dfa282;
+  --memoir-primary-400: #d27d54;
+  --memoir-primary-500: #b85c33;
+  --memoir-primary-600: #9c4a2a;
+  --memoir-primary-700: #7e3b22;
+  --memoir-primary-800: #5f2c1a;
+  --memoir-primary-900: #42200f;
+
+  /* Neutral scale — warm cream/ink */
+  --memoir-neutral-0: #fbf8f3;
+  --memoir-neutral-50: #f6f1e8;
+  --memoir-neutral-100: #ece4d4;
+  --memoir-neutral-200: #d9ccb5;
+  --memoir-neutral-300: #bfae93;
+  --memoir-neutral-400: #9a8a72;
+  --memoir-neutral-500: #76685299;
+  --memoir-neutral-600: #594e3d;
+  --memoir-neutral-700: #3f372b;
+  --memoir-neutral-800: #2a2419;
+  --memoir-neutral-900: #1a160f;
+
+  /* Semantic state */
+  --memoir-state-success: #4f7a4a;
+  --memoir-state-warning: #c08a2e;
+  --memoir-state-error: #a8442f;
+  --memoir-state-info: #3a6b7a;
+
+  /* Radius — restrained */
+  --memoir-radius-small: 4px;
+  --memoir-radius-medium: 8px;
+  --memoir-radius-large: 16px;
+  --memoir-radius-full: 9999px;
+}
+
+/* Light theme semantic aliases (default) */
+:root {
+  --memoir-background: var(--memoir-neutral-0);
+  --memoir-foreground: var(--memoir-neutral-900);
+  --memoir-card: #ffffff;
+  --memoir-card-foreground: var(--memoir-neutral-900);
+  --memoir-popover: #ffffff;
+  --memoir-popover-foreground: var(--memoir-neutral-900);
+  --memoir-primary: var(--memoir-primary-500);
+  --memoir-primary-foreground: #ffffff;
+  --memoir-muted: var(--memoir-neutral-100);
+  --memoir-muted-foreground: var(--memoir-neutral-600);
+  --memoir-border: var(--memoir-neutral-200);
+  --memoir-input: var(--memoir-neutral-100);
+  --memoir-ring: var(--memoir-primary-400);
+  --memoir-radius-small: 4px;
+  --memoir-radius-medium: 8px;
+  --memoir-radius-large: 16px;
+  --memoir-radius-full: 9999px;
+}
+
+/* Dark theme */
+.dark {
+  --memoir-background: var(--memoir-neutral-900);
+  --memoir-foreground: var(--memoir-neutral-50);
+  --memoir-card: #221d14;
+  --memoir-card-foreground: var(--memoir-neutral-50);
+  --memoir-popover: #221d14;
+  --memoir-popover-foreground: var(--memoir-neutral-50);
+  --memoir-primary: var(--memoir-primary-400);
+  --memoir-primary-foreground: var(--memoir-neutral-900);
+  --memoir-muted: #2f281d;
+  --memoir-muted-foreground: var(--memoir-neutral-300);
+  --memoir-border: #3a3122;
+  --memoir-input: #2f281d;
+  --memoir-ring: var(--memoir-primary-400);
+}
+
+/* Typography — literary memoir: serif display + sans body */
+:root {
+  --memoir-font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --memoir-font-body: "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --memoir-font-mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--memoir-background);
+    --color-foreground: var(--memoir-foreground);
+    --color-card: var(--memoir-card);
+    --color-card-foreground: var(--memoir-card-foreground);
+    --color-popover: var(--memoir-popover);
+    --color-popover-foreground: var(--memoir-popover-foreground);
+    --color-primary: var(--memoir-primary);
+    --color-primary-foreground: var(--memoir-primary-foreground);
+    --color-muted: var(--memoir-muted);
+    --color-muted-foreground: var(--memoir-muted-foreground);
+    --color-border: var(--memoir-border);
+    --color-input: var(--memoir-input);
+    --color-ring: var(--memoir-ring);
+    --radius-sm: var(--memoir-radius-small);
+    --radius-md: var(--memoir-radius-medium);
+    --radius-lg: var(--memoir-radius-large);
+  }
+  @layer base {
+    body { background: var(--memoir-background); color: var(--memoir-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--memoir-background); }
+      .text-background { color: var(--memoir-background); }
+      .border-background { border-color: var(--memoir-background); }
+      .ring-background { --tw-ring-color: var(--memoir-background); }
+      .bg-foreground { background-color: var(--memoir-foreground); }
+      .text-foreground { color: var(--memoir-foreground); }
+      .border-foreground { border-color: var(--memoir-foreground); }
+      .ring-foreground { --tw-ring-color: var(--memoir-foreground); }
+      .bg-card { background-color: var(--memoir-card); }
+      .text-card { color: var(--memoir-card); }
+      .border-card { border-color: var(--memoir-card); }
+      .ring-card { --tw-ring-color: var(--memoir-card); }
+      .bg-card-foreground { background-color: var(--memoir-card-foreground); }
+      .text-card-foreground { color: var(--memoir-card-foreground); }
+      .border-card-foreground { border-color: var(--memoir-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--memoir-card-foreground); }
+      .bg-popover { background-color: var(--memoir-popover); }
+      .text-popover { color: var(--memoir-popover); }
+      .border-popover { border-color: var(--memoir-popover); }
+      .ring-popover { --tw-ring-color: var(--memoir-popover); }
+      .bg-popover-foreground { background-color: var(--memoir-popover-foreground); }
+      .text-popover-foreground { color: var(--memoir-popover-foreground); }
+      .border-popover-foreground { border-color: var(--memoir-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--memoir-popover-foreground); }
+      .bg-primary { background-color: var(--memoir-primary); }
+      .text-primary { color: var(--memoir-primary); }
+      .border-primary { border-color: var(--memoir-primary); }
+      .ring-primary { --tw-ring-color: var(--memoir-primary); }
+      .bg-primary-foreground { background-color: var(--memoir-primary-foreground); }
+      .text-primary-foreground { color: var(--memoir-primary-foreground); }
+      .border-primary-foreground { border-color: var(--memoir-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--memoir-primary-foreground); }
+      .bg-muted { background-color: var(--memoir-muted); }
+      .text-muted { color: var(--memoir-muted); }
+      .border-muted { border-color: var(--memoir-muted); }
+      .ring-muted { --tw-ring-color: var(--memoir-muted); }
+      .bg-muted-foreground { background-color: var(--memoir-muted-foreground); }
+      .text-muted-foreground { color: var(--memoir-muted-foreground); }
+      .border-muted-foreground { border-color: var(--memoir-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--memoir-muted-foreground); }
+      .bg-border { background-color: var(--memoir-border); }
+      .text-border { color: var(--memoir-border); }
+      .border-border { border-color: var(--memoir-border); }
+      .ring-border { --tw-ring-color: var(--memoir-border); }
+      .bg-input { background-color: var(--memoir-input); }
+      .text-input { color: var(--memoir-input); }
+      .border-input { border-color: var(--memoir-input); }
+      .ring-input { --tw-ring-color: var(--memoir-input); }
+      .bg-ring { background-color: var(--memoir-ring); }
+      .text-ring { color: var(--memoir-ring); }
+      .border-ring { border-color: var(--memoir-ring); }
+      .ring-ring { --tw-ring-color: var(--memoir-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <style id="critical-layout">
+      /* Critical layout — survives without Tailwind browser compilation */
+      .mwr-app { display:flex; flex-direction:column; min-height:100vh; max-width:480px; margin:0 auto; background:var(--memoir-background); }
+      .mwr-appbar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 8px; background:rgba(251,248,243,0.92); backdrop-filter:saturate(180%) blur(16px); -webkit-backdrop-filter:saturate(180%) blur(16px); border-bottom:1px solid var(--memoir-border); }
+      .mwr-appbar-btn { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:var(--memoir-radius-medium); color:var(--memoir-primary); background:transparent; border:none; cursor:pointer; transition:background-color 140ms cubic-bezier(.2,.8,.2,1); }
+      .mwr-appbar-btn:hover { background-color:var(--memoir-primary-50); }
+      .mwr-appbar-btn:active { background-color:var(--memoir-primary-100); transform:scale(.98); }
+      .mwr-appbar-btn:focus-visible { outline:2px solid var(--memoir-ring); outline-offset:2px; }
+      .mwr-appbar-right { display:inline-flex; align-items:center; gap:4px; }
+      .mwr-scroll { flex:1; padding:0 20px 32px; }
+      .mwr-meta-row { display:inline-flex; align-items:center; gap:6px; }
+      .mwr-tagrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+      .mwr-tag { display:inline-flex; align-items:center; height:26px; padding:0 12px; border-radius:var(--memoir-radius-full); border:1px solid var(--memoir-border); color:var(--memoir-muted-foreground); background:transparent; font-size:13px; line-height:1; transition:border-color 140ms cubic-bezier(.2,.8,.2,1), color 140ms cubic-bezier(.2,.8,.2,1); }
+      .mwr-tag:hover { border-color:var(--memoir-primary-300); color:var(--memoir-primary-600); }
+      .mwr-audio-card { display:flex; flex-direction:column; gap:16px; border:1px solid var(--memoir-border); border-radius:var(--memoir-radius-large); padding:20px; background:var(--memoir-card); }
+      .mwr-audio-head { display:flex; align-items:center; justify-content:space-between; }
+      .mwr-audio-controls { display:flex; align-items:center; gap:16px; }
+      .mwr-waveform { display:flex; align-items:center; gap:2px; flex:1; height:36px; }
+      .mwr-wave-bar { display:block; width:3px; background:var(--memoir-primary-200); border-radius:var(--memoir-radius-full); }
+      .mwr-wave-bar.is-played { background:var(--memoir-primary); }
+      .mwr-play-btn { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; flex:0 0 48px; border-radius:var(--memoir-radius-full); background:var(--memoir-primary); color:var(--memoir-primary-foreground); border:none; cursor:pointer; transition:transform 140ms cubic-bezier(.2,.8,.2,1), background-color 140ms cubic-bezier(.2,.8,.2,1); }
+      .mwr-play-btn:hover { background-color:var(--memoir-primary-600); }
+      .mwr-play-btn:active { transform:scale(.96); }
+      .mwr-play-btn:focus-visible { outline:2px solid var(--memoir-ring); outline-offset:2px; }
+      .mwr-divider { height:1px; background:var(--memoir-border); border:0; margin:0; }
+      .mwr-section-label { display:flex; align-items:center; gap:8px; }
+      .mwr-media-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+      .mwr-media-item { position:relative; border-radius:var(--memoir-radius-medium); overflow:hidden; background:var(--memoir-muted); aspect-ratio:1; cursor:pointer; transition:transform 140ms cubic-bezier(.2,.8,.2,1), box-shadow 140ms cubic-bezier(.2,.8,.2,1); border:1px solid var(--memoir-border); }
+      .mwr-media-item:hover { transform:scale(1.02); box-shadow:0 2px 8px -2px rgba(26,22,15,0.08); }
+      .mwr-media-item:active { transform:scale(.98); }
+      .mwr-media-item img { width:100%; height:100%; object-fit:cover; display:block; }
+      .mwr-media-type { position:absolute; bottom:6px; left:6px; display:inline-flex; align-items:center; gap:3px; padding:2px 6px; border-radius:var(--memoir-radius-small); background:rgba(26,22,15,0.6); backdrop-filter:blur(4px); color:#fff; font-size:10px; line-height:1; font-weight:500; }
+      .mwr-media-type svg { width:10px; height:10px; }
+      .mwr-media-add { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:var(--memoir-muted-foreground); font-size:11px; font-weight:500; }
+      .mwr-media-add svg { width:20px; height:20px; opacity:0.5; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition-duration:0.01ms !important; animation-duration:0.01ms !important; }
+      }
+      @media (pointer: coarse) {
+        .mwr-appbar-btn:hover, .mwr-tag:hover, .mwr-play-btn:hover { background-color:initial; transform:none; }
+      }
+    </style>
+    <main>
+      <div class="mwr-app">
+        <!-- iOS standard navigation bar -->
+        <header class="mwr-appbar">
+          <a href="#" data-dom-id="back-home" class="mwr-appbar-btn" aria-label="返回">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+          </a>
+          <div class="mwr-appbar-right">
+            <button type="button" data-dom-id="edit-memo" class="mwr-appbar-btn" aria-label="编辑">
+              <i data-lucide="pencil" class="w-5 h-5"></i>
+            </button>
+            <button type="button" data-dom-id="share-memo" class="mwr-appbar-btn" aria-label="分享">
+              <i data-lucide="share-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </header>
+
+        <article class="mwr-scroll">
+          <!-- Article header -->
+          <header class="pt-6 pb-5">
+            <h1 class="text-2xl font-semibold leading-[1.25] text-[var(--memoir-foreground)]" style="font-family:var(--memoir-font-display); text-wrap:balance; word-break:keep-all;">
+              和外孙去公园
+            </h1>
+            <div class="mt-3 flex flex-col gap-1.5">
+              <p class="mwr-meta-row text-[13px] text-[var(--memoir-muted-foreground)]">
+                <i data-lucide="sun" class="w-4 h-4 text-[var(--memoir-state-warning)]" aria-hidden="true"></i>
+                <span>2025年7月25日 · 周五 · 晴</span>
+              </p>
+              <p class="text-[13px] text-[var(--memoir-muted-foreground)]">
+                记录于 15:30 · 时长 3:24
+              </p>
+            </div>
+          </header>
+
+          <hr class="mwr-divider" aria-hidden="true">
+
+          <!-- AI-organized body -->
+          <section class="pt-5 pb-6">
+            <p class="text-[16px] leading-[1.8] text-[var(--memoir-foreground)] relative" style="text-indent:0;">
+              <span class="absolute -left-1 -top-3 text-[40px] leading-none text-[var(--memoir-primary-300)] select-none" style="font-family:var(--memoir-font-display);" aria-hidden="true">“</span>
+              <span class="block pl-7">今天下午天气好得很，我带着外孙去了家门口的小公园。他一进公园门就撒欢地跑，非要拉着我去买棉花糖。卖棉花糖的大爷机器一转，他就瞪大眼睛看那团粉色的云一点点变大，小手紧紧攥着我的衣角。</span>
+            </p>
+            <p class="mt-5 text-[16px] leading-[1.8] text-[var(--memoir-foreground)]">
+              买完棉花糖，我们又去喂鸽子。外孙一开始还有点怕，把玉米粒撒在地上就往后躲。后来有一只胖乎乎的鸽子走到他脚边，他反倒蹲下来，小心翼翼地把手心摊开。鸽子啄食的时候痒痒的，他咯咯笑个不停，棉花糖都忘了吃。
+            </p>
+            <p class="mt-5 text-[16px] leading-[1.8] text-[var(--memoir-foreground)]">
+              喂完鸽子，他不知从哪儿看见一只黄蝴蝶，拔腿就追。我在后面慢慢跟着，看他在花丛里钻来钻去，小脸跑得红扑扑的。蝴蝶最后飞过矮墙不见了，他站在原地仰着头看了好一会儿，才跑回来牵我的手，说"姥姥，蝴蝶回家找妈妈了"。
+            </p>
+            <p class="mt-5 text-[16px] leading-[1.8] text-[var(--memoir-foreground)]">
+              走累了，我们在长椅上坐下来。他靠着我，让我讲他妈妈小时候的故事。我讲他妈妈像他这么大的时候也追过蝴蝶，也喂过鸽子，他听着听着就打了个哈欠，把小脑袋枕在我胳膊上，手里还攥着那根棉花糖的竹签。太阳斜斜地照过来，我也就这么坐着，没舍得动。
+            </p>
+          </section>
+
+          <hr class="mwr-divider" aria-hidden="true">
+
+          <!-- AI tags -->
+          <section class="pt-5 pb-6">
+            <div class="mwr-section-label mb-3 text-[13px] text-[var(--memoir-muted-foreground)]">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[var(--memoir-primary)]" aria-hidden="true"></i>
+              <span>AI 标签</span>
+            </div>
+            <div class="mwr-tagrow">
+              <span class="mwr-tag">家庭</span>
+              <span class="mwr-tag">童年</span>
+              <span class="mwr-tag">户外</span>
+              <span class="mwr-tag">温馨</span>
+            </div>
+          </section>
+
+          <hr class="mwr-divider" aria-hidden="true">
+
+          <!-- Multimedia attachments -->
+          <section class="pt-5 pb-6">
+            <div class="mwr-section-label mb-3 text-[13px] text-[var(--memoir-muted-foreground)]">
+              <i data-lucide="paperclip" class="w-4 h-4 text-[var(--memoir-primary)]" aria-hidden="true"></i>
+              <span>相关素材</span>
+              <span style="margin-left:auto;font-size:12px;color:var(--memoir-primary);font-weight:500;">5 项</span>
+            </div>
+            <div class="mwr-media-grid">
+              <div class="mwr-media-item">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=300&h=300&fit=crop" alt="公园长椅" loading="lazy">
+                <span class="mwr-media-type"><i data-lucide="image"></i>照片</span>
+              </div>
+              <div class="mwr-media-item">
+                <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?w=300&h=300&fit=crop" alt="棉花糖" loading="lazy">
+                <span class="mwr-media-type"><i data-lucide="image"></i>照片</span>
+              </div>
+              <div class="mwr-media-item" style="background:var(--memoir-primary-50);justify-content:center;align-items:center;">
+                <span class="mwr-media-type" style="bottom:auto;left:auto;top:6px;right:6px;background:rgba(26,22,15,0.7);"><i data-lucide="video"></i>视频</span>
+                <i data-lucide="play-circle" style="width:28px;height:28px;color:var(--memoir-primary);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);"></i>
+              </div>
+              <div class="mwr-media-item">
+                <img src="https://images.unsplash.com/photo-1549369973-70569390176b?w=300&h=300&fit=crop" alt="鸽子" loading="lazy">
+                <span class="mwr-media-type"><i data-lucide="image"></i>照片</span>
+              </div>
+              <div class="mwr-media-item" style="background:var(--memoir-neutral-100);display:flex;align-items:center;justify-content:center;">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--memoir-muted-foreground);">
+                  <i data-lucide="file-text" style="width:24px;height:24px;"></i>
+                  <span style="font-size:10px;line-height:1;">公园门票.pdf</span>
+                </div>
+                <span class="mwr-media-type"><i data-lucide="file"></i>文件</span>
+              </div>
+              <div class="mwr-media-item mwr-media-add" data-dom-id="add-media" style="border-style:dashed;">
+                <i data-lucide="plus"></i>
+                <span>添加素材</span>
+              </div>
+            </div>
+          </section>
+
+          <hr class="mwr-divider" aria-hidden="true">
+
+          <!-- Original recording playback card -->
+          <section class="pt-5 pb-2">
+            <div class="mwr-audio-card">
+              <div class="mwr-audio-head">
+                <div class="mwr-section-label text-[14px] font-semibold text-[var(--memoir-foreground)]">
+                  <i data-lucide="mic" class="w-4 h-4 text-[var(--memoir-primary)]" aria-hidden="true"></i>
+                  <span>原始录音</span>
+                </div>
+                <span class="text-[13px] text-[var(--memoir-muted-foreground)]" style="font-variant-numeric:tabular-nums;">3:24</span>
+              </div>
+              <div class="mwr-audio-controls">
+                <button type="button" data-dom-id="play-audio" class="mwr-play-btn" aria-label="播放原始录音">
+                  <i data-lucide="play" class="w-6 h-6" style="margin-left:2px;"></i>
+                </button>
+                <div class="mwr-waveform" aria-hidden="true">
+                  <span class="mwr-wave-bar is-played" style="height:30%;"></span>
+                  <span class="mwr-wave-bar is-played" style="height:55%;"></span>
+                  <span class="mwr-wave-bar is-played" style="height:72%;"></span>
+                  <span class="mwr-wave-bar is-played" style="height:40%;"></span>
+                  <span class="mwr-wave-bar is-played" style="height:88%;"></span>
+                  <span class="mwr-wave-bar is-played" style="height:60%;"></span>
+                  <span class="mwr-wave-bar is-played" style="height:45%;"></span>
+                  <span class="mwr-wave-bar is-played" style="height:78%;"></span>
+                  <span class="mwr-wave-bar is-played" style="height:52%;"></span>
+                  <span class="mwr-wave-bar" style="height:38%;"></span>
+                  <span class="mwr-wave-bar" style="height:66%;"></span>
+                  <span class="mwr-wave-bar" style="height:48%;"></span>
+                  <span class="mwr-wave-bar" style="height:82%;"></span>
+                  <span class="mwr-wave-bar" style="height:35%;"></span>
+                  <span class="mwr-wave-bar" style="height:58%;"></span>
+                  <span class="mwr-wave-bar" style="height:70%;"></span>
+                  <span class="mwr-wave-bar" style="height:42%;"></span>
+                  <span class="mwr-wave-bar" style="height:75%;"></span>
+                  <span class="mwr-wave-bar" style="height:50%;"></span>
+                  <span class="mwr-wave-bar" style="height:63%;"></span>
+                  <span class="mwr-wave-bar" style="height:45%;"></span>
+                  <span class="mwr-wave-bar" style="height:80%;"></span>
+                  <span class="mwr-wave-bar" style="height:33%;"></span>
+                  <span class="mwr-wave-bar" style="height:56%;"></span>
+                  <span class="mwr-wave-bar" style="height:68%;"></span>
+                  <span class="mwr-wave-bar" style="height:40%;"></span>
+                  <span class="mwr-wave-bar" style="height:72%;"></span>
+                  <span class="mwr-wave-bar" style="height:50%;"></span>
+                  <span class="mwr-wave-bar" style="height:46%;"></span>
+                </div>
+              </div>
+              <p class="text-[12px] text-[var(--memoir-muted-foreground)] leading-[1.5]">
+                这段语音由 AI 自动转写并整理成上方文章，可随时回放原始声音。
+              </p>
+            </div>
+          </section>
+        </article>
+
+        <!-- No bottom nav -- Level 2 page -->
+      </div>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 · 按回忆时间排序</title>
+    <style id="theme-vars">
+/* Brand CSS — 回忆录 App (Android)
+   Tone: warm humanist / literary memoir
+   Palette: terracotta + warm cream + ink
+   Shared with iOS version; same token names
+*/
+:root {
+  /* Primary scale — terracotta */
+  --memoir-primary-50: #fbf3ee;
+  --memoir-primary-100: #f5e2d6;
+  --memoir-primary-200: #ecc6b0;
+  --memoir-primary-300: #dfa282;
+  --memoir-primary-400: #d27d54;
+  --memoir-primary-500: #b85c33;
+  --memoir-primary-600: #9c4a2a;
+  --memoir-primary-700: #7e3b22;
+  --memoir-primary-800: #5f2c1a;
+  --memoir-primary-900: #42200f;
+
+  /* Neutral scale — warm cream/ink */
+  --memoir-neutral-0: #fbf8f3;
+  --memoir-neutral-50: #f6f1e8;
+  --memoir-neutral-100: #ece4d4;
+  --memoir-neutral-200: #d9ccb5;
+  --memoir-neutral-300: #bfae93;
+  --memoir-neutral-400: #9a8a72;
+  --memoir-neutral-500: #76685299;
+  --memoir-neutral-600: #594e3d;
+  --memoir-neutral-700: #3f372b;
+  --memoir-neutral-800: #2a2419;
+  --memoir-neutral-900: #1a160f;
+
+  /* Semantic state */
+  --memoir-state-success: #4f7a4a;
+  --memoir-state-warning: #c08a2e;
+  --memoir-state-error: #a8442f;
+  --memoir-state-info: #3a6b7a;
+
+  /* Radius — restrained */
+  --memoir-radius-small: 4px;
+  --memoir-radius-medium: 8px;
+  --memoir-radius-large: 16px;
+  --memoir-radius-full: 9999px;
+}
+
+/* Light theme semantic aliases (default) */
+:root {
+  --memoir-background: var(--memoir-neutral-0);
+  --memoir-foreground: var(--memoir-neutral-900);
+  --memoir-card: #ffffff;
+  --memoir-card-foreground: var(--memoir-neutral-900);
+  --memoir-popover: #ffffff;
+  --memoir-popover-foreground: var(--memoir-neutral-900);
+  --memoir-primary: var(--memoir-primary-500);
+  --memoir-primary-foreground: #ffffff;
+  --memoir-muted: var(--memoir-neutral-100);
+  --memoir-muted-foreground: var(--memoir-neutral-600);
+  --memoir-border: var(--memoir-neutral-200);
+  --memoir-input: var(--memoir-neutral-100);
+  --memoir-ring: var(--memoir-primary-400);
+  --memoir-radius-small: 4px;
+  --memoir-radius-medium: 8px;
+  --memoir-radius-large: 16px;
+  --memoir-radius-full: 9999px;
+}
+
+/* Dark theme */
+.dark {
+  --memoir-background: var(--memoir-neutral-900);
+  --memoir-foreground: var(--memoir-neutral-50);
+  --memoir-card: #221d14;
+  --memoir-card-foreground: var(--memoir-neutral-50);
+  --memoir-popover: #221d14;
+  --memoir-popover-foreground: var(--memoir-neutral-50);
+  --memoir-primary: var(--memoir-primary-400);
+  --memoir-primary-foreground: var(--memoir-neutral-900);
+  --memoir-muted: #2f281d;
+  --memoir-muted-foreground: var(--memoir-neutral-300);
+  --memoir-border: #3a3122;
+  --memoir-input: #2f281d;
+  --memoir-ring: var(--memoir-primary-400);
+}
+
+/* Typography — literary memoir: serif display + sans body */
+:root {
+  --memoir-font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --memoir-font-body: "Noto Sans SC", "Roboto", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --memoir-font-mono: "Roboto Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--memoir-background);
+    --color-foreground: var(--memoir-foreground);
+    --color-card: var(--memoir-card);
+    --color-card-foreground: var(--memoir-card-foreground);
+    --color-popover: var(--memoir-popover);
+    --color-popover-foreground: var(--memoir-popover-foreground);
+    --color-primary: var(--memoir-primary);
+    --color-primary-foreground: var(--memoir-primary-foreground);
+    --color-muted: var(--memoir-muted);
+    --color-muted-foreground: var(--memoir-muted-foreground);
+    --color-border: var(--memoir-border);
+    --color-input: var(--memoir-input);
+    --color-ring: var(--memoir-ring);
+    --radius-sm: var(--memoir-radius-small);
+    --radius-md: var(--memoir-radius-medium);
+    --radius-lg: var(--memoir-radius-large);
+  }
+  @layer base {
+    body { background: var(--memoir-background); color: var(--memoir-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--memoir-background); }
+      .text-background { color: var(--memoir-background); }
+      .border-background { border-color: var(--memoir-background); }
+      .ring-background { --tw-ring-color: var(--memoir-background); }
+      .bg-foreground { background-color: var(--memoir-foreground); }
+      .text-foreground { color: var(--memoir-foreground); }
+      .border-foreground { border-color: var(--memoir-foreground); }
+      .ring-foreground { --tw-ring-color: var(--memoir-foreground); }
+      .bg-card { background-color: var(--memoir-card); }
+      .text-card { color: var(--memoir-card); }
+      .border-card { border-color: var(--memoir-card); }
+      .ring-card { --tw-ring-color: var(--memoir-card); }
+      .bg-card-foreground { background-color: var(--memoir-card-foreground); }
+      .text-card-foreground { color: var(--memoir-card-foreground); }
+      .border-card-foreground { border-color: var(--memoir-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--memoir-card-foreground); }
+      .bg-popover { background-color: var(--memoir-popover); }
+      .text-popover { color: var(--memoir-popover); }
+      .border-popover { border-color: var(--memoir-popover); }
+      .ring-popover { --tw-ring-color: var(--memoir-popover); }
+      .bg-popover-foreground { background-color: var(--memoir-popover-foreground); }
+      .text-popover-foreground { color: var(--memoir-popover-foreground); }
+      .border-popover-foreground { border-color: var(--memoir-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--memoir-popover-foreground); }
+      .bg-primary { background-color: var(--memoir-primary); }
+      .text-primary { color: var(--memoir-primary); }
+      .border-primary { border-color: var(--memoir-primary); }
+      .ring-primary { --tw-ring-color: var(--memoir-primary); }
+      .bg-primary-foreground { background-color: var(--memoir-primary-foreground); }
+      .text-primary-foreground { color: var(--memoir-primary-foreground); }
+      .border-primary-foreground { border-color: var(--memoir-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--memoir-primary-foreground); }
+      .bg-muted { background-color: var(--memoir-muted); }
+      .text-muted { color: var(--memoir-muted); }
+      .border-muted { border-color: var(--memoir-muted); }
+      .ring-muted { --tw-ring-color: var(--memoir-muted); }
+      .bg-muted-foreground { background-color: var(--memoir-muted-foreground); }
+      .text-muted-foreground { color: var(--memoir-muted-foreground); }
+      .border-muted-foreground { border-color: var(--memoir-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--memoir-muted-foreground); }
+      .bg-border { background-color: var(--memoir-border); }
+      .text-border { color: var(--memoir-border); }
+      .border-border { border-color: var(--memoir-border); }
+      .ring-border { --tw-ring-color: var(--memoir-border); }
+      .bg-input { background-color: var(--memoir-input); }
+      .text-input { color: var(--memoir-input); }
+      .border-input { border-color: var(--memoir-input); }
+      .ring-input { --tw-ring-color: var(--memoir-input); }
+      .bg-ring { background-color: var(--memoir-ring); }
+      .text-ring { color: var(--memoir-ring); }
+      .border-ring { border-color: var(--memoir-ring); }
+      .ring-ring { --tw-ring-color: var(--memoir-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+    <style id="critical-layout">
+      /* ===== Critical layout (survives without Tailwind) — all tokens from memoir brand CSS ===== */
+      html, body { height: 100%; }
+      body { font-family: var(--memoir-font-body); background: var(--memoir-background); color: var(--memoir-foreground); }
+
+      /* Mobile page shell: single centered column, document-scroll */
+      .page-shell {
+        width: 100%; max-width: 28rem; margin: 0 auto;
+        min-height: 100vh; display: flex; flex-direction: column;
+        background: var(--memoir-background);
+        font-family: var(--memoir-font-body);
+      }
+
+      /* ---- Material 3 Top App Bar ---- */
+      .app-bar {
+        position: sticky; top: 0; z-index: 30;
+        display: flex; align-items: center; justify-content: space-between;
+        height: 56px; padding: 0 4px 0 16px;
+        background: var(--memoir-background);
+        border-bottom: 1px solid var(--memoir-border);
+      }
+      .app-bar__title {
+        font-family: var(--memoir-font-display);
+        font-size: 1.25rem; line-height: 1.2; font-weight: 600;
+        color: var(--memoir-foreground); letter-spacing: 0.01em; margin: 0;
+      }
+      .icon-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 48px; height: 48px; border-radius: var(--memoir-radius-full);
+        border: none; background: transparent; color: var(--memoir-foreground);
+        cursor: pointer;
+        transition: background-color 150ms cubic-bezier(.2,.8,.2,1), color 150ms cubic-bezier(.2,.8,.2,1);
+      }
+      .icon-btn:hover { background: var(--memoir-primary-50); color: var(--memoir-primary); }
+      .icon-btn:active { background: var(--memoir-primary-100); }
+      .icon-btn:focus-visible { outline: 2px solid var(--memoir-ring); outline-offset: 2px; }
+      .icon-btn svg { width: 22px; height: 22px; }
+
+      /* ---- Content region: stack with explicit gaps ---- */
+      .content { flex: 1 1 auto; padding: 16px; display: flex; flex-direction: column; gap: 24px; }
+
+      /* ---- Today guide card (terracotta tint gradient + reused hero texture) ---- */
+      .guide-card {
+        position: relative; overflow: hidden;
+        border-radius: var(--memoir-radius-large);
+        border: 1px solid var(--memoir-primary-100);
+        background: linear-gradient(135deg, var(--memoir-primary-50) 0%, var(--memoir-primary-100) 100%);
+        padding: 20px;
+      }
+      .guide-card__bg {
+        position: absolute; inset: 0;
+        background-image: url('../assets/hero-memory.jpg');
+        background-size: cover; background-position: center;
+        opacity: 0.16; pointer-events: none;
+      }
+      .guide-card__inner {
+        position: relative; z-index: 1;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      }
+      .guide-card__eyebrow { font-size: 0.75rem; color: var(--memoir-primary-700); letter-spacing: 0.04em; margin: 0 0 6px; }
+      .guide-card__text {
+        font-family: var(--memoir-font-display);
+        font-size: 1.125rem; line-height: 1.5; font-weight: 600;
+        color: var(--memoir-primary-900); margin: 0; text-wrap: balance;
+      }
+      .guide-card__sub { font-size: 0.8125rem; line-height: 1.5; color: var(--memoir-primary-700); margin: 6px 0 0; }
+
+      .fab-mic {
+        position: relative; flex-shrink: 0;
+        width: 56px; height: 56px; border-radius: var(--memoir-radius-full);
+        border: none; background: var(--memoir-primary); color: var(--memoir-primary-foreground);
+        display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+        box-shadow: 0 6px 14px -4px rgba(26,22,15,0.18);
+        transition: transform 150ms cubic-bezier(.2,.8,.2,1), box-shadow 150ms cubic-bezier(.2,.8,.2,1);
+      }
+      .fab-mic svg { width: 26px; height: 26px; }
+      .fab-mic:hover { transform: translateY(-1px); box-shadow: 0 8px 18px -4px rgba(26,22,15,0.22); }
+      .fab-mic:active { transform: translateY(0) scale(0.97); }
+      .fab-mic:focus-visible { outline: 2px solid var(--memoir-ring); outline-offset: 3px; }
+      .fab-mic::before {
+        content: ""; position: absolute; inset: -6px; border-radius: var(--memoir-radius-full);
+        border: 2px solid var(--memoir-primary); opacity: 0.35;
+        animation: memoirPulse 2.4s cubic-bezier(.3,0,0,1) infinite; pointer-events: none;
+      }
+      @keyframes memoirPulse { 0% { transform: scale(0.9); opacity: 0.4; } 70% { transform: scale(1.25); opacity: 0; } 100% { opacity: 0; } }
+
+      /* ---- Sort control (Material 3 segmented buttons) ---- */
+      .sort-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .sort-row__label {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 0.8125rem; color: var(--memoir-muted-foreground); letter-spacing: 0.02em;
+      }
+      .sort-row__label svg { width: 16px; height: 16px; }
+      .sort-segmented {
+        display: inline-flex; align-items: stretch;
+        border: 1px solid var(--memoir-border);
+        border-radius: var(--memoir-radius-full);
+        overflow: hidden; background: var(--memoir-card);
+      }
+      .sort-seg {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 7px 14px; min-width: 0;
+        font-size: 0.8125rem; line-height: 1; white-space: nowrap;
+        color: var(--memoir-muted-foreground);
+        background: transparent; border: none;
+        border-left: 1px solid var(--memoir-border);
+        cursor: pointer;
+        transition: background-color 150ms cubic-bezier(.2,.8,.2,1), color 150ms cubic-bezier(.2,.8,.2,1);
+      }
+      .sort-seg:first-child { border-left: none; }
+      .sort-seg svg { width: 15px; height: 15px; flex-shrink: 0; }
+      .sort-seg:hover { background: var(--memoir-primary-50); color: var(--memoir-primary-700); }
+      .sort-seg--active {
+        background: var(--memoir-primary-50);
+        color: var(--memoir-primary);
+        font-weight: 600;
+      }
+      .sort-seg--active:hover { background: var(--memoir-primary-100); color: var(--memoir-primary); }
+      .sort-seg .seg-check { display: none; }
+      .sort-seg--active .seg-check { display: inline-flex; }
+
+      /* ---- Editorial timeline ---- */
+      .timeline { display: flex; flex-direction: column; gap: 28px; }
+      .timeline__group { display: flex; flex-direction: column; gap: 12px; }
+      .timeline__date-row { display: flex; align-items: center; gap: 8px; }
+      .timeline__date { font-family: var(--memoir-font-display); font-size: 1rem; font-weight: 600; color: var(--memoir-foreground); margin: 0; }
+      .timeline__weather { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--memoir-muted-foreground); }
+      .timeline__weather svg { width: 15px; height: 15px; }
+
+      /* ---- Material 3 outlined memo card ---- */
+      .memo-card {
+        display: block; width: 100%; text-align: left; text-decoration: none; color: inherit;
+        background: var(--memoir-card); border: 1px solid var(--memoir-border);
+        border-radius: var(--memoir-radius-medium);
+        padding: 16px; cursor: pointer;
+        transition: border-color 150ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1);
+      }
+      .memo-card:hover { border-color: var(--memoir-primary-300); transform: translateY(-1px); }
+      .memo-card:active { transform: translateY(0); }
+      .memo-card:focus-visible { outline: 2px solid var(--memoir-ring); outline-offset: 2px; }
+      .memo-card__title { font-family: var(--memoir-font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--memoir-foreground); margin: 0 0 8px; }
+      .memo-card__summary {
+        font-size: 0.875rem; line-height: 1.6; color: var(--memoir-muted-foreground); margin: 0 0 12px;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .memo-card__meta { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--memoir-muted-foreground); }
+      .memo-card__meta svg { width: 14px; height: 14px; flex-shrink: 0; }
+      .memo-card__meta .sep { opacity: 0.5; }
+      .memo-card__meta .status { display: inline-flex; align-items: center; gap: 4px; }
+      .memo-card__meta .status--done { color: var(--memoir-muted-foreground); }
+      .memo-card__meta .status--processing { color: var(--memoir-primary); }
+      .memo-card__meta .era-hint { display: inline-flex; align-items: center; gap: 4px; color: var(--memoir-primary-700); }
+      .memo-card__meta .dot { width: 6px; height: 6px; border-radius: var(--memoir-radius-full); background: var(--memoir-primary); animation: memoirBlink 1.4s ease-in-out infinite; }
+      @keyframes memoirBlink { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+      /* ---- Bottom navigation: sticky wrapper + contract block ---- */
+      .nav-sticky { position: sticky; bottom: 0; z-index: 30; }
+      /* Static fallback for the verbatim nav block if Tailwind is delayed */
+      [data-mobile-nav="global"] { display: block; width: 100%; height: 56px; border-top: 1px solid var(--memoir-border); background: var(--memoir-background); }
+      [data-mobile-nav="global"] > div { display: grid; grid-template-columns: repeat(3, 1fr); height: 100%; max-width: 28rem; margin: 0 auto; }
+      [data-mobile-nav="global"] a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 4px; height: 100%; min-width: 0; text-decoration: none; font-size: 11px; line-height: 1; white-space: nowrap; color: var(--memoir-muted-foreground); }
+      [data-mobile-nav="global"] a[data-active="true"] { color: var(--memoir-primary); font-weight: 600; }
+      [data-mobile-nav="global"] svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+      /* ---- First-screen entrance motion ---- */
+      .reveal { animation: memoirReveal 420ms cubic-bezier(.3,0,0,1) both; }
+      .reveal--1 { animation-delay: 40ms; }
+      .reveal--2 { animation-delay: 120ms; }
+      @keyframes memoirReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .fab-mic::before, .memo-card__meta .dot { animation: none; }
+        .reveal { animation: none; opacity: 1; }
+        * { transition: none !important; }
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main class="page-shell">
+      <!-- Material 3 Top App Bar -->
+      <header class="app-bar reveal reveal--1">
+        <h1 class="app-bar__title">回忆</h1>
+        <button class="icon-btn" type="button" aria-label="搜索回忆">
+          <i data-lucide="search"></i>
+        </button>
+      </header>
+
+      <!-- Scrollable content -->
+      <div class="content">
+        <!-- Today guide card -->
+        <section class="guide-card reveal reveal--1" aria-label="今日引导">
+          <div class="guide-card__bg" aria-hidden="true"></div>
+          <div class="guide-card__inner">
+            <div class="guide-card__copy">
+              <p class="guide-card__eyebrow">今日 · 7月27日 周一</p>
+              <p class="guide-card__text">今天，记下一段怎样的故事？</p>
+              <p class="guide-card__sub">说几句就好，AI 会帮你整理成文。</p>
+            </div>
+            <button class="fab-mic" type="button" data-dom-id="start-record" aria-label="开始录音">
+              <i data-lucide="mic"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sort control (Material 3 segmented buttons) — active state: 按回忆时间 -->
+        <section class="sort-row reveal reveal--2" aria-label="回忆排序方式">
+          <span class="sort-row__label">
+            <i data-lucide="arrow-down-narrow-wide"></i>排序
+          </span>
+          <div class="sort-segmented" role="group" aria-label="排序方式">
+            <button type="button" class="sort-seg" data-dom-id="sort-by-entry-time" data-sort="entry" aria-pressed="false">
+              <i data-lucide="check" class="seg-check"></i>录入时间
+            </button>
+            <button type="button" class="sort-seg sort-seg--active" data-sort="memory" aria-pressed="true">
+              <i data-lucide="check" class="seg-check"></i>回忆时间
+            </button>
+          </div>
+        </section>
+
+        <!-- Editorial timeline — regrouped by era (回忆时间 sort active) -->
+        <section class="timeline reveal reveal--2" aria-label="回忆时间轴">
+          <!-- Era 1: 童年时光 -->
+          <div class="timeline__group">
+            <div class="timeline__date-row">
+              <h2 class="timeline__date">童年时光</h2>
+              <span class="timeline__weather"><i data-lucide="sparkles"></i>约 1965年</span>
+            </div>
+            <a class="memo-card" href="detail.html">
+              <h3 class="memo-card__title">童年巷口的糖画</h3>
+              <p class="memo-card__summary">巷口老爷爷的糖画摊，一文钱转一次盘。我总盼着转到龙，却十有八九是蝴蝶。如今那巷子拆了，甜味却还留在舌根。</p>
+              <div class="memo-card__meta">
+                <i data-lucide="clock"></i><span>时长 4:12</span><span class="sep">·</span>
+                <span class="era-hint"><i data-lucide="calendar-clock"></i>约 1965年</span><span class="sep">·</span>
+                <span class="status status--done"><i data-lucide="check"></i>转写已完成</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Era 2: 七十年代 -->
+          <div class="timeline__group">
+            <div class="timeline__date-row">
+              <h2 class="timeline__date">七十年代</h2>
+              <span class="timeline__weather"><i data-lucide="building"></i>约 1975年</span>
+            </div>
+            <a class="memo-card" href="detail.html">
+              <h3 class="memo-card__title">老收音机又响了</h3>
+              <p class="memo-card__summary">把父亲留下的那台红灯牌收音机修好了，拧开旋钮，滋啦一声后竟是三十年前的评书频道。那一刻像父亲又坐在藤椅上。</p>
+              <div class="memo-card__meta">
+                <i data-lucide="clock"></i><span>时长 5:08</span><span class="sep">·</span>
+                <span class="era-hint"><i data-lucide="calendar-clock"></i>约 1975年</span><span class="sep">·</span>
+                <span class="status status--done"><i data-lucide="check"></i>转写已完成</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Era 3: 八九十年代 -->
+          <div class="timeline__group">
+            <div class="timeline__date-row">
+              <h2 class="timeline__date">八九十年代</h2>
+              <span class="timeline__weather"><i data-lucide="tv"></i>约 1985年</span>
+            </div>
+            <a class="memo-card" href="detail.html">
+              <h3 class="memo-card__title">雨天给老伴读信</h3>
+              <p class="memo-card__summary">下雨天翻出我当年写给她的信，念给她听。她眯着眼笑，说没想到你年轻时嘴这么甜。窗外的雨和四十年前一样。</p>
+              <div class="memo-card__meta">
+                <i data-lucide="clock"></i><span>时长 2:58</span><span class="sep">·</span>
+                <span class="era-hint"><i data-lucide="calendar-clock"></i>约 1985年</span><span class="sep">·</span>
+                <span class="status status--done"><i data-lucide="check"></i>转写已完成</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Era 4: 近年岁月 -->
+          <div class="timeline__group">
+            <div class="timeline__date-row">
+              <h2 class="timeline__date">近年岁月</h2>
+              <span class="timeline__weather"><i data-lucide="calendar-days"></i>近年</span>
+            </div>
+            <a class="memo-card" href="detail.html" data-dom-id="memo-1">
+              <h3 class="memo-card__title">和外孙去公园</h3>
+              <p class="memo-card__summary">下午带小宇去中山公园喂鸽子，他追着鸽子跑，笑声把整条林荫道都点亮了。回家路上他攥着我的手指说，外公下次还来。</p>
+              <div class="memo-card__meta">
+                <i data-lucide="clock"></i><span>时长 3:24</span><span class="sep">·</span>
+                <span class="era-hint"><i data-lucide="calendar-clock"></i>近年</span><span class="sep">·</span>
+                <span class="status status--done"><i data-lucide="check"></i>转写已完成</span>
+              </div>
+            </a>
+            <a class="memo-card" href="detail.html">
+              <h3 class="memo-card__title">重逢老同学</h3>
+              <p class="memo-card__summary">三十年没见的国柱从外地回来，我们在老茶馆坐了一下午。他头发白了，可一笑还是当年那个翻墙逃课的少年。</p>
+              <div class="memo-card__meta">
+                <i data-lucide="clock"></i><span>时长 6:45</span><span class="sep">·</span>
+                <span class="era-hint"><i data-lucide="calendar-clock"></i>近年</span><span class="sep">·</span>
+                <span class="status status--processing"><span class="dot" aria-hidden="true"></span>AI 整理中</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation (verbatim Mobile Navigation Contract block, activeKey=home) -->
+      <div class="nav-sticky">
+        <nav data-mobile-nav="global" class="w-full h-[56px] border-t border-[var(--memoir-border)] bg-[var(--memoir-background)]"><div class="w-full max-w-md mx-auto grid grid-cols-3 h-full"><a data-nav-key="home" data-active="true" data-dom-id="nav-tab-home" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-primary)] font-semibold"><i data-lucide="book-open" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">回忆</span></a><a data-nav-key="library" data-dom-id="nav-tab-library" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]"><i data-lucide="library" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">文集</span></a><a data-nav-key="me" data-dom-id="nav-tab-me" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]"><i data-lucide="user" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">我的</span></a></div></nav>
+      </div>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

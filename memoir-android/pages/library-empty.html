@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文集 - 空文集</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Roboto:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Tailwind Theme Inline -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Noto Serif SC"', '"Source Han Serif SC"', '"Songti SC"', 'Georgia', 'serif'],
+            body: ['"Noto Sans SC"', '"Roboto"', '"PingFang SC"', '-apple-system', 'BlinkMacSystemFont', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+            mono: ['"Roboto Mono"', '"JetBrains Mono"', 'Menlo', 'monospace'],
+          },
+          colors: {
+            'memoir-primary': {
+              50: '#fbf3ee', 100: '#f5e2d6', 200: '#ecc6b0', 300: '#dfa282',
+              400: '#d27d54', 500: '#b85c33', 600: '#9c4a2a', 700: '#7e3b22',
+              800: '#5f2c1a', 900: '#42200f',
+            },
+            'memoir-neutral': {
+              0: '#fbf8f3', 50: '#f6f1e8', 100: '#ece4d4', 200: '#d9ccb5',
+              300: '#bfae93', 400: '#9a8a72', 500: '#766852', 600: '#594e3d',
+              700: '#3f372b', 800: '#2a2419', 900: '#1a160f',
+            },
+            'memoir-state': { success: '#4f7a4a', warning: '#c08a2e', error: '#a8442f', info: '#3a6b7a' },
+          },
+          borderRadius: { 'memoir-sm': '4px', 'memoir-md': '8px', 'memoir-lg': '16px', 'memoir-full': '9999px' },
+        },
+      },
+    };
+  </script>
+
+  <!-- CSS Token Variables + Semantic Token Fallback + Critical Layout -->
+  <style>
+    :root {
+      --memoir-primary-50: #fbf3ee; --memoir-primary-100: #f5e2d6; --memoir-primary-200: #ecc6b0;
+      --memoir-primary-300: #dfa282; --memoir-primary-400: #d27d54; --memoir-primary-500: #b85c33;
+      --memoir-primary-600: #9c4a2a; --memoir-primary-700: #7e3b22; --memoir-primary-800: #5f2c1a;
+      --memoir-primary-900: #42200f;
+      --memoir-neutral-0: #fbf8f3; --memoir-neutral-50: #f6f1e8; --memoir-neutral-100: #ece4d4;
+      --memoir-neutral-200: #d9ccb5; --memoir-neutral-300: #bfae93; --memoir-neutral-400: #9a8a72;
+      --memoir-neutral-500: #76685299; --memoir-neutral-600: #594e3d; --memoir-neutral-700: #3f372b;
+      --memoir-neutral-800: #2a2419; --memoir-neutral-900: #1a160f;
+      --memoir-state-success: #4f7a4a; --memoir-state-warning: #c08a2e;
+      --memoir-state-error: #a8442f; --memoir-state-info: #3a6b7a;
+      --memoir-radius-small: 4px; --memoir-radius-medium: 8px;
+      --memoir-radius-large: 16px; --memoir-radius-full: 9999px;
+    }
+    :root {
+      --memoir-background: var(--memoir-neutral-0); --memoir-foreground: var(--memoir-neutral-900);
+      --memoir-card: #ffffff; --memoir-card-foreground: var(--memoir-neutral-900);
+      --memoir-popover: #ffffff; --memoir-popover-foreground: var(--memoir-neutral-900);
+      --memoir-primary: var(--memoir-primary-500); --memoir-primary-foreground: #ffffff;
+      --memoir-muted: var(--memoir-neutral-100); --memoir-muted-foreground: var(--memoir-neutral-600);
+      --memoir-border: var(--memoir-neutral-200); --memoir-input: var(--memoir-neutral-100);
+      --memoir-ring: var(--memoir-primary-400);
+    }
+    :root {
+      --memoir-font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      --memoir-font-body: "Noto Sans SC", "Roboto", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --memoir-font-mono: "Roboto Mono", "JetBrains Mono", Menlo, monospace;
+    }
+    .dark {
+      --memoir-background: var(--memoir-neutral-900); --memoir-foreground: var(--memoir-neutral-50);
+      --memoir-card: #221d14; --memoir-card-foreground: var(--memoir-neutral-50);
+      --memoir-popover: #221d14; --memoir-popover-foreground: var(--memoir-neutral-50);
+      --memoir-primary: var(--memoir-primary-400); --memoir-primary-foreground: var(--memoir-neutral-900);
+      --memoir-muted: #2f281d; --memoir-muted-foreground: var(--memoir-neutral-300);
+      --memoir-border: #3a3122; --memoir-input: #2f281d; --memoir-ring: var(--memoir-primary-400);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--memoir-font-body);
+      background-color: var(--memoir-background);
+      color: var(--memoir-foreground);
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body { display: flex; flex-direction: column; }
+  </style>
+</head>
+<body>
+
+  <!-- Material 3 Top App Bar -->
+  <header class="w-full h-[56px] flex items-center px-4 bg-[var(--memoir-background)] border-b border-[var(--memoir-border)] shrink-0">
+    <div class="flex items-center justify-between w-full max-w-md mx-auto">
+      <!-- Left: no back arrow -->
+      <div class="w-10"></div>
+      <!-- Center: title -->
+      <h1 class="text-[18px] font-semibold font-[family-name:var(--memoir-font-display)]" style="color:var(--memoir-foreground);">文集</h1>
+      <!-- Right: add icon-btn -->
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[var(--memoir-muted)] transition-colors" data-dom-id="add-collection-btn" aria-label="创建文集">
+        <i data-lucide="plus" class="w-5 h-5" style="color:var(--memoir-foreground);"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content: Empty State -->
+  <main class="flex-1 flex flex-col items-center justify-center px-6 py-8">
+    <div class="flex flex-col items-center text-center max-w-[280px] w-full">
+
+      <!-- Circle icon area: 80x80 -->
+      <div class="w-20 h-20 rounded-full flex items-center justify-center mb-6" style="background-color:var(--memoir-primary-50);">
+        <i data-lucide="library" class="w-8 h-8" style="color:var(--memoir-primary);"></i>
+      </div>
+
+      <!-- Title -->
+      <p class="text-[20px] mb-2 font-semibold font-[family-name:var(--memoir-font-display)]" style="color:var(--memoir-foreground);">还没有文集</p>
+
+      <!-- Subtitle -->
+      <p class="text-[14px] leading-relaxed mb-8 font-[family-name:var(--memoir-font-body)]" style="color:var(--memoir-muted-foreground);">将回忆整理成文集，方便日后翻阅</p>
+
+      <!-- Create button -->
+      <button data-dom-id="create-collection" class="w-full h-12 rounded-[var(--memoir-radius-medium)] text-[16px] font-semibold text-white hover:opacity-90 transition-opacity" style="background-color:var(--memoir-primary);">
+        创建第一本文集
+      </button>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav data-mobile-nav="global" class="w-full h-[56px] border-t border-[var(--memoir-border)] bg-[var(--memoir-background)] shrink-0">
+    <div class="w-full max-w-md mx-auto grid grid-cols-3 h-full">
+      <a data-nav-key="home" data-dom-id="nav-tab-home" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]">
+        <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+        <span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">回忆</span>
+      </a>
+      <a data-nav-key="library" data-active="true" data-dom-id="nav-tab-library" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-primary)] font-semibold">
+        <i data-lucide="library" class="w-5 h-5 shrink-0"></i>
+        <span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">文集</span>
+      </a>
+      <a data-nav-key="me" data-dom-id="nav-tab-me" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]">
+        <i data-lucide="user" class="w-5 h-5 shrink-0"></i>
+        <span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">我的</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
