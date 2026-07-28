@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的</title>
+    <style id="theme-vars">
+/* Brand CSS — 回忆录 App (Android)
+   Tone: warm humanist / literary memoir
+   Palette: terracotta + warm cream + ink
+   Shared with iOS version; same token names
+*/
+:root {
+  /* Primary scale — terracotta */
+  --memoir-primary-50: #fbf3ee;
+  --memoir-primary-100: #f5e2d6;
+  --memoir-primary-200: #ecc6b0;
+  --memoir-primary-300: #dfa282;
+  --memoir-primary-400: #d27d54;
+  --memoir-primary-500: #b85c33;
+  --memoir-primary-600: #9c4a2a;
+  --memoir-primary-700: #7e3b22;
+  --memoir-primary-800: #5f2c1a;
+  --memoir-primary-900: #42200f;
+
+  /* Neutral scale — warm cream/ink */
+  --memoir-neutral-0: #fbf8f3;
+  --memoir-neutral-50: #f6f1e8;
+  --memoir-neutral-100: #ece4d4;
+  --memoir-neutral-200: #d9ccb5;
+  --memoir-neutral-300: #bfae93;
+  --memoir-neutral-400: #9a8a72;
+  --memoir-neutral-500: #76685299;
+  --memoir-neutral-600: #594e3d;
+  --memoir-neutral-700: #3f372b;
+  --memoir-neutral-800: #2a2419;
+  --memoir-neutral-900: #1a160f;
+
+  /* Semantic state */
+  --memoir-state-success: #4f7a4a;
+  --memoir-state-warning: #c08a2e;
+  --memoir-state-error: #a8442f;
+  --memoir-state-info: #3a6b7a;
+
+  /* Radius — restrained */
+  --memoir-radius-small: 4px;
+  --memoir-radius-medium: 8px;
+  --memoir-radius-large: 16px;
+  --memoir-radius-full: 9999px;
+}
+
+/* Light theme semantic aliases (default) */
+:root {
+  --memoir-background: var(--memoir-neutral-0);
+  --memoir-foreground: var(--memoir-neutral-900);
+  --memoir-card: #ffffff;
+  --memoir-card-foreground: var(--memoir-neutral-900);
+  --memoir-popover: #ffffff;
+  --memoir-popover-foreground: var(--memoir-neutral-900);
+  --memoir-primary: var(--memoir-primary-500);
+  --memoir-primary-foreground: #ffffff;
+  --memoir-muted: var(--memoir-neutral-100);
+  --memoir-muted-foreground: var(--memoir-neutral-600);
+  --memoir-border: var(--memoir-neutral-200);
+  --memoir-input: var(--memoir-neutral-100);
+  --memoir-ring: var(--memoir-primary-400);
+  --memoir-radius-small: 4px;
+  --memoir-radius-medium: 8px;
+  --memoir-radius-large: 16px;
+  --memoir-radius-full: 9999px;
+}
+
+/* Dark theme */
+.dark {
+  --memoir-background: var(--memoir-neutral-900);
+  --memoir-foreground: var(--memoir-neutral-50);
+  --memoir-card: #221d14;
+  --memoir-card-foreground: var(--memoir-neutral-50);
+  --memoir-popover: #221d14;
+  --memoir-popover-foreground: var(--memoir-neutral-50);
+  --memoir-primary: var(--memoir-primary-400);
+  --memoir-primary-foreground: var(--memoir-neutral-900);
+  --memoir-muted: #2f281d;
+  --memoir-muted-foreground: var(--memoir-neutral-300);
+  --memoir-border: #3a3122;
+  --memoir-input: #2f281d;
+  --memoir-ring: var(--memoir-primary-400);
+}
+
+/* Typography — literary memoir: serif display + sans body */
+:root {
+  --memoir-font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --memoir-font-body: "Noto Sans SC", "Roboto", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --memoir-font-mono: "Roboto Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--memoir-background);
+    --color-foreground: var(--memoir-foreground);
+    --color-card: var(--memoir-card);
+    --color-card-foreground: var(--memoir-card-foreground);
+    --color-popover: var(--memoir-popover);
+    --color-popover-foreground: var(--memoir-popover-foreground);
+    --color-primary: var(--memoir-primary);
+    --color-primary-foreground: var(--memoir-primary-foreground);
+    --color-muted: var(--memoir-muted);
+    --color-muted-foreground: var(--memoir-muted-foreground);
+    --color-border: var(--memoir-border);
+    --color-input: var(--memoir-input);
+    --color-ring: var(--memoir-ring);
+    --radius-sm: var(--memoir-radius-small);
+    --radius-md: var(--memoir-radius-medium);
+    --radius-lg: var(--memoir-radius-large);
+  }
+  @layer base {
+    body { background: var(--memoir-background); color: var(--memoir-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--memoir-background); }
+      .text-background { color: var(--memoir-background); }
+      .border-background { border-color: var(--memoir-background); }
+      .ring-background { --tw-ring-color: var(--memoir-background); }
+      .bg-foreground { background-color: var(--memoir-foreground); }
+      .text-foreground { color: var(--memoir-foreground); }
+      .border-foreground { border-color: var(--memoir-foreground); }
+      .ring-foreground { --tw-ring-color: var(--memoir-foreground); }
+      .bg-card { background-color: var(--memoir-card); }
+      .text-card { color: var(--memoir-card); }
+      .border-card { border-color: var(--memoir-card); }
+      .ring-card { --tw-ring-color: var(--memoir-card); }
+      .bg-card-foreground { background-color: var(--memoir-card-foreground); }
+      .text-card-foreground { color: var(--memoir-card-foreground); }
+      .border-card-foreground { border-color: var(--memoir-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--memoir-card-foreground); }
+      .bg-popover { background-color: var(--memoir-popover); }
+      .text-popover { color: var(--memoir-popover); }
+      .border-popover { border-color: var(--memoir-popover); }
+      .ring-popover { --tw-ring-color: var(--memoir-popover); }
+      .bg-popover-foreground { background-color: var(--memoir-popover-foreground); }
+      .text-popover-foreground { color: var(--memoir-popover-foreground); }
+      .border-popover-foreground { border-color: var(--memoir-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--memoir-popover-foreground); }
+      .bg-primary { background-color: var(--memoir-primary); }
+      .text-primary { color: var(--memoir-primary); }
+      .border-primary { border-color: var(--memoir-primary); }
+      .ring-primary { --tw-ring-color: var(--memoir-primary); }
+      .bg-primary-foreground { background-color: var(--memoir-primary-foreground); }
+      .text-primary-foreground { color: var(--memoir-primary-foreground); }
+      .border-primary-foreground { border-color: var(--memoir-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--memoir-primary-foreground); }
+      .bg-muted { background-color: var(--memoir-muted); }
+      .text-muted { color: var(--memoir-muted); }
+      .border-muted { border-color: var(--memoir-muted); }
+      .ring-muted { --tw-ring-color: var(--memoir-muted); }
+      .bg-muted-foreground { background-color: var(--memoir-muted-foreground); }
+      .text-muted-foreground { color: var(--memoir-muted-foreground); }
+      .border-muted-foreground { border-color: var(--memoir-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--memoir-muted-foreground); }
+      .bg-border { background-color: var(--memoir-border); }
+      .text-border { color: var(--memoir-border); }
+      .border-border { border-color: var(--memoir-border); }
+      .ring-border { --tw-ring-color: var(--memoir-border); }
+      .bg-input { background-color: var(--memoir-input); }
+      .text-input { color: var(--memoir-input); }
+      .border-input { border-color: var(--memoir-input); }
+      .ring-input { --tw-ring-color: var(--memoir-input); }
+      .bg-ring { background-color: var(--memoir-ring); }
+      .text-ring { color: var(--memoir-ring); }
+      .border-ring { border-color: var(--memoir-ring); }
+      .ring-ring { --tw-ring-color: var(--memoir-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+    <style id="critical-layout">
+      /* ===== Critical layout (survives without Tailwind) ===== */
+      html, body { height: 100%; }
+      body { font-family: var(--memoir-font-body); background: var(--memoir-background); color: var(--memoir-foreground); }
+      .page-shell { width: 100%; max-width: 28rem; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: var(--memoir-background); }
+      .content { flex: 1 1 auto; padding: 16px; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; }
+      .app-bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; height: 56px; padding: 0 4px 0 16px; background: var(--memoir-background); border-bottom: 1px solid var(--memoir-border); }
+      .app-bar__title { font-family: var(--memoir-font-display); font-size: 1.25rem; line-height: 1.2; font-weight: 600; color: var(--memoir-foreground); }
+      .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--memoir-radius-full); border: none; background: transparent; color: var(--memoir-foreground); cursor: pointer; }
+      .icon-btn svg { width: 22px; height: 22px; }
+      .nav-sticky { position: sticky; bottom: 0; z-index: 30; }
+      .reveal { animation: memoirReveal 420ms cubic-bezier(.3,0,0,1) both; }
+      .reveal--1 { animation-delay: 40ms; }
+      .reveal--2 { animation-delay: 120ms; }
+      @keyframes memoirReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+      /* Profile card */
+      .profile-card {
+        display: flex; align-items: center; gap: 16px;
+        background: var(--memoir-card); border: 1px solid var(--memoir-border);
+        border-radius: var(--memoir-radius-medium); padding: 20px 16px;
+      }
+      .profile-avatar {
+        width: 52px; height: 52px; border-radius: var(--memoir-radius-full);
+        background: var(--memoir-primary); color: var(--memoir-primary-foreground);
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--memoir-font-display); font-size: 1.375rem; font-weight: 600;
+        flex-shrink: 0;
+      }
+      .profile-info { flex: 1; min-width: 0; }
+      .profile-name { font-size: 1.125rem; font-weight: 600; color: var(--memoir-foreground); margin: 0 0 4px; }
+      .profile-sub { font-size: 0.8125rem; color: var(--memoir-muted-foreground); margin: 0; }
+
+      /* Settings list */
+      .settings-list {
+        background: var(--memoir-card); border: 1px solid var(--memoir-border);
+        border-radius: var(--memoir-radius-medium); overflow: hidden;
+      }
+      .list-item { display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid var(--memoir-border); cursor: pointer; }
+      .list-item:last-child { border-bottom: none; }
+      .list-icon { width: 40px; height: 40px; border-radius: var(--memoir-radius-medium); background: var(--memoir-muted); display: flex; align-items: center; justify-content: center; color: var(--memoir-primary); flex-shrink: 0; }
+      .list-icon svg { width: 20px; height: 20px; }
+      .list-text { flex: 1; min-width: 0; }
+      .list-label { font-size: 1rem; color: var(--memoir-foreground); }
+      .list-sublabel { font-size: 0.8125rem; color: var(--memoir-muted-foreground); margin-top: 4px; }
+      .list-chevron { color: var(--memoir-muted-foreground); flex-shrink: 0; }
+      .list-chevron svg { width: 18px; height: 18px; }
+
+      /* Static nav fallback */
+      [data-mobile-nav="global"] { display: block; width: 100%; height: 56px; border-top: 1px solid var(--memoir-border); background: var(--memoir-background); }
+      [data-mobile-nav="global"] > div { display: grid; grid-template-columns: repeat(3, 1fr); height: 100%; max-width: 28rem; margin: 0 auto; }
+      [data-mobile-nav="global"] a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 4px; height: 100%; min-width: 0; text-decoration: none; font-size: 11px; line-height: 1; white-space: nowrap; color: var(--memoir-muted-foreground); }
+      [data-mobile-nav="global"] a[data-active="true"] { color: var(--memoir-primary); font-weight: 600; }
+      [data-mobile-nav="global"] svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { animation: none; opacity: 1; }
+        * { transition: none !important; }
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main class="page-shell">
+      <!-- Material 3 Top App Bar -->
+      <header class="app-bar reveal reveal--1">
+        <h1 class="app-bar__title">我的</h1>
+      </header>
+
+      <!-- Scrollable content -->
+      <div class="content">
+        <!-- User profile card -->
+        <div class="profile-card reveal reveal--1">
+          <div class="profile-avatar">王</div>
+          <div class="profile-info">
+            <p class="profile-name">王德明</p>
+            <p class="profile-sub">已记录 28 段回忆</p>
+          </div>
+        </div>
+
+        <!-- Settings list -->
+        <div class="settings-list reveal reveal--2">
+          <div class="list-item" data-dom-id="my-collections">
+            <div class="list-icon"><i data-lucide="book-open"></i></div>
+            <div class="list-text">
+              <div class="list-label">我的回忆集</div>
+            </div>
+            <div class="list-chevron"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item" data-dom-id="audio-manage">
+            <div class="list-icon"><i data-lucide="mic"></i></div>
+            <div class="list-text">
+              <div class="list-label">录音管理</div>
+            </div>
+            <div class="list-chevron"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item">
+            <div class="list-icon"><i data-lucide="hard-drive"></i></div>
+            <div class="list-text">
+              <div class="list-label">存储空间</div>
+              <div class="list-sublabel">已用 1.2 GB</div>
+            </div>
+            <div class="list-chevron"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item" data-dom-id="notification-settings">
+            <div class="list-icon"><i data-lucide="bell"></i></div>
+            <div class="list-text">
+              <div class="list-label">通知设置</div>
+            </div>
+            <div class="list-chevron"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item" data-dom-id="about">
+            <div class="list-icon"><i data-lucide="info"></i></div>
+            <div class="list-text">
+              <div class="list-label">关于我们</div>
+            </div>
+            <div class="list-chevron"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item" data-dom-id="help">
+            <div class="list-icon"><i data-lucide="help-circle"></i></div>
+            <div class="list-text">
+              <div class="list-label">帮助与反馈</div>
+            </div>
+            <div class="list-chevron"><i data-lucide="chevron-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation (activeKey=me) -->
+      <div class="nav-sticky"><nav data-mobile-nav="global" class="w-full h-[56px] border-t border-[var(--memoir-border)] bg-[var(--memoir-background)]"><div class="w-full max-w-md mx-auto grid grid-cols-3 h-full"><a data-nav-key="home" data-dom-id="nav-tab-home" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]"><i data-lucide="book-open" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">回忆</span></a><a data-nav-key="library" data-dom-id="nav-tab-library" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]"><i data-lucide="library" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">文集</span></a><a data-nav-key="me" data-active="true" data-dom-id="nav-tab-me" class="min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-primary)] font-semibold"><i data-lucide="user" class="w-5 h-5 shrink-0"></i><span class="text-[11px] leading-none whitespace-nowrap max-w-full truncate">我的</span></a></div></nav></div>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

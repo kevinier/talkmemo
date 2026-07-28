@@ -1,0 +1,932 @@
+{
+  "schemaVersion": "2026.07.11.0",
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.06.8",
+    "version_source": "skill-release-manifest.json",
+    "read_status": "loaded"
+  },
+  "project": {
+    "resolvedLane": "complex_html_page",
+    "operation": "create",
+    "name": "回忆录 · iOS 版",
+    "deviceType": "mobile",
+    "multiDeviceProject": true,
+    "selectedIntentWorkflowRead": true,
+    "contextReadScope": "intent-project-complex-build",
+    "contextRequirementsLoaded": [
+      {
+        "path": "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/page-rendering-quality-gate.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/design-artifact-validation.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "delivery-quality/delivery-evidence-contract.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "visual-experience/visual-experience-guidelines.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      },
+      {
+        "path": "visual-experience/visual-checkpoint-protocol.md",
+        "readStatus": "loaded",
+        "bodyRead": true
+      }
+    ],
+    "styleDefinitionBrief": "语音回忆录 App，温暖人文·文学回忆录质感，暖陶土主色 + 衬体标题 + 暖米墨色，编辑式留白节奏，克制卡片与分隔线",
+    "designRead": "mobile app / 中老年回忆录用户 / 温暖人文文学质感 / medium density / 避免冷色 AI 霓虹风",
+    "designDials": {
+      "layoutVariance": 2,
+      "motionIntensity": 2,
+      "visualDensity": 2
+    },
+    "validationRunDiscipline": "main-agent-only",
+    "lowValueCallWatchdog": {
+      "noProgressNextAction": "proceed-to-dispatch-or-blocked-summary"
+    },
+    "cssPreflightEvidence": {
+      "status": "passed",
+      "brandPrefix": "memoir",
+      "checks": {
+        "themeVars": "present",
+        "semanticTokenFallback": "present",
+        "themeInline": "present",
+        "tailwindCdn": "present",
+        "htmlClass": "present",
+        "semanticMappings": "resolved"
+      }
+    },
+    "sharedProjectShellContract": {
+      "applies": true,
+      "navigationShell": "document-flow",
+      "radiusScale": {
+        "sm": "4px",
+        "md": "8px",
+        "lg": "16px",
+        "full": "9999px"
+      },
+      "surfaceDepthModel": "border/surface-led static; floating layers may use deeper elevation",
+      "typographySystem": {
+        "display": "Noto Serif SC, Source Han Serif SC, Songti SC, Georgia, serif",
+        "body": "Noto Sans SC, PingFang SC, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+      },
+      "mobileNavigation": {
+        "applies": true,
+        "type": "bottom-tab",
+        "items": [
+          {
+            "key": "home",
+            "label": "回忆",
+            "icon": "book-open"
+          },
+          {
+            "key": "record",
+            "label": "记录",
+            "icon": "mic"
+          },
+          {
+            "key": "library",
+            "label": "文集",
+            "icon": "library"
+          },
+          {
+            "key": "me",
+            "label": "我的",
+            "icon": "user"
+          }
+        ],
+        "heightPx": 56,
+        "position": "flow-bottom",
+        "activeState": "primary icon+label color only; geometry stays identical",
+        "structure": {
+          "navTag": "nav",
+          "navClass": "w-full h-[56px] border-t",
+          "innerClass": "w-full max-w-md mx-auto grid grid-cols-4 h-full",
+          "itemTag": "a",
+          "itemClass": "min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full",
+          "iconClass": "w-5 h-5 shrink-0",
+          "labelClass": "text-[11px] leading-none whitespace-nowrap max-w-full truncate",
+          "activeRule": "only color/font-weight/data-active may change; no class changes that affect layout",
+          "markerAttr": "data-mobile-nav=\"global\"",
+          "canonicalHtmlByKey": {
+            "home": "<nav data-mobile-nav=\"global\" class=\"w-full h-[56px] border-t border-[var(--memoir-border)] bg-[var(--memoir-background)]\"><div class=\"w-full max-w-md mx-auto grid grid-cols-4 h-full\"><a data-nav-key=\"home\" data-active=\"true\" class=\"min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-primary)] font-semibold\"><i data-lucide=\"book-open\" class=\"w-5 h-5 shrink-0\"></i><span class=\"text-[11px] leading-none whitespace-nowrap max-w-full truncate\">回忆</span></a><a data-nav-key=\"record\" class=\"min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]\"><i data-lucide=\"mic\" class=\"w-5 h-5 shrink-0\"></i><span class=\"text-[11px] leading-none whitespace-nowrap max-w-full truncate\">记录</span></a><a data-nav-key=\"library\" class=\"min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]\"><i data-lucide=\"library\" class=\"w-5 h-5 shrink-0\"></i><span class=\"text-[11px] leading-none whitespace-nowrap max-w-full truncate\">文集</span></a><a data-nav-key=\"me\" class=\"min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]\"><i data-lucide=\"user\" class=\"w-5 h-5 shrink-0\"></i><span class=\"text-[11px] leading-none whitespace-nowrap max-w-full truncate\">我的</span></a></div></nav>",
+            "record": "<nav data-mobile-nav=\"global\" class=\"w-full h-[56px] border-t border-[var(--memoir-border)] bg-[var(--memoir-background)]\"><div class=\"w-full max-w-md mx-auto grid grid-cols-4 h-full\"><a data-nav-key=\"home\" class=\"min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]\"><i data-lucide=\"book-open\" class=\"w-5 h-5 shrink-0\"></i><span class=\"text-[11px] leading-none whitespace-nowrap max-w-full truncate\">回忆</span></a><a data-nav-key=\"record\" data-active=\"true\" class=\"min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-primary)] font-semibold\"><i data-lucide=\"mic\" class=\"w-5 h-5 shrink-0\"></i><span class=\"text-[11px] leading-none whitespace-nowrap max-w-full truncate\">记录</span></a><a data-nav-key=\"library\" class=\"min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]\"><i data-lucide=\"library\" class=\"w-5 h-5 shrink-0\"></i><span class=\"text-[11px] leading-none whitespace-nowrap max-w-full truncate\">文集</span></a><a data-nav-key=\"me\" class=\"min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 h-full text-[var(--memoir-muted-foreground)]\"><i data-lucide=\"user\" class=\"w-5 h-5 shrink-0\"></i><span class=\"text-[11px] leading-none whitespace-nowrap max-w-full truncate\">我的</span></a></div></nav>"
+          }
+        }
+      }
+    },
+    "styleContinuityAnchors": {
+      "colorSystem": "暖陶土主色 #b85c33 + 暖米墨中性色；单一品牌色，无 secondary/accent",
+      "shapeSystem": "克制圆角 4/8/16px；静态表面以边框/分层为主",
+      "typographySystem": "标题 Noto Serif SC 衬体；正文 Noto Sans SC 无衬体",
+      "componentLanguage": "卡片以边框分隔为主，少阴影；主按钮陶土色填充",
+      "surfaceAndDepth": "静态卡片阴影 alpha≤0.05；浮层可使用更深阴影",
+      "imageryAndIconography": "Lucide 线性图标；温暖人文摄影配图",
+      "interactionTone": "柔和过渡，无夸张动效"
+    },
+    "generationTree": {
+      "root": {
+        "nodeId": "gen-project-shell",
+        "kind": "project-shell",
+        "pageIds": [
+          "page-home",
+          "page-record",
+          "page-detail"
+        ],
+        "output": "partials/project-shell.html",
+        "sharedRegions": [
+          "body background",
+          "app chrome",
+          "bottom navigation",
+          "type scale",
+          "radius scale",
+          "brand color usage"
+        ],
+        "privateRegions": [],
+        "mutableSlots": [
+          "activeNavItem",
+          "pageTitle"
+        ],
+        "status": "planned",
+        "children": [
+          {
+            "nodeId": "gen-page-home",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-home"
+            ],
+            "output": "pages/home.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "home timeline content"
+            ],
+            "mutableSlots": [
+              "activeNavItem",
+              "pageTitle"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-record",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-record"
+            ],
+            "output": "pages/record.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "recording interface content"
+            ],
+            "mutableSlots": [
+              "activeNavItem",
+              "pageTitle"
+            ],
+            "status": "planned",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-detail",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-detail"
+            ],
+            "output": "pages/detail.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "memory detail content"
+            ],
+            "mutableSlots": [
+              "activeNavItem",
+              "pageTitle"
+            ],
+            "status": "planned",
+            "children": []
+          }
+        ]
+      }
+    },
+    "dispatchPreflightManifest": [
+      {
+        "recorded_at": "2026-07-27T09:10:15.172Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-home",
+        "htmlSrc": "pages/home.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/home.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/home.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/data/user/builtin/design/hebe/skills/solo-design",
+          "deterministicToolDir": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/workspace/memoir-ios' --node-id='page-home' --html-src='pages/home.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/workspace/memoir-ios/colors_and_type.css",
+        "htmlFilePath": "/workspace/memoir-ios/pages/home.html",
+        "brandPrefix": "memoir",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/workspace/memoir-ios/colors_and_type.css' '/workspace/memoir-ios/pages/home.html' --title='首页' --lang='zh-CN' --prefix='memoir'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "memoir-ios.design": "89c6777f86b92ea47df27b19536d8ab71277e0844154d420365bb62ed65ec6e8"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": true,
+          "appliesToThisPage": true,
+          "activeKey": "home",
+          "contractPresent": true,
+          "structurePresent": true,
+          "canonicalHtmlIncluded": true,
+          "canonicalHtmlSource": "sharedProjectShellContract.mobileNavigation.structure.canonicalHtmlByKey.home",
+          "structureHash": "ce040c35b954f1abf2fd2b87b3e45c92b987bd1dc48dd8021bd790c428e96bfd",
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-07-27T09:10:15.172Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-record",
+        "htmlSrc": "pages/record.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/record.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/record.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/data/user/builtin/design/hebe/skills/solo-design",
+          "deterministicToolDir": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/workspace/memoir-ios' --node-id='page-record' --html-src='pages/record.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/workspace/memoir-ios/colors_and_type.css",
+        "htmlFilePath": "/workspace/memoir-ios/pages/record.html",
+        "brandPrefix": "memoir",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/workspace/memoir-ios/colors_and_type.css' '/workspace/memoir-ios/pages/record.html' --title='录音中' --lang='zh-CN' --prefix='memoir'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "memoir-ios.design": "89c6777f86b92ea47df27b19536d8ab71277e0844154d420365bb62ed65ec6e8"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": true,
+          "appliesToThisPage": true,
+          "activeKey": "record",
+          "contractPresent": true,
+          "structurePresent": true,
+          "canonicalHtmlIncluded": true,
+          "canonicalHtmlSource": "sharedProjectShellContract.mobileNavigation.structure.canonicalHtmlByKey.record",
+          "structureHash": "ce040c35b954f1abf2fd2b87b3e45c92b987bd1dc48dd8021bd790c428e96bfd",
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-07-27T09:10:15.172Z",
+        "generatedBy": "build-page-dispatch-manifest.mjs",
+        "packetType": "ComplexPagePacket",
+        "laneContract": {
+          "resolvedLane": "complex_html_page",
+          "packetType": "ComplexPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md"
+        },
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "sharedTemplate": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "nodeId": "page-detail",
+        "htmlSrc": "pages/detail.html",
+        "supplementaryReads": [],
+        "allowedWritePaths": [
+          "pages/detail.html",
+          "assets/"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json",
+          "restore-contract-report.json",
+          "page-generation-summary.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/detail.html",
+            "assets/"
+          ]
+        },
+        "skillRuntime": {
+          "skillDir": "/data/user/builtin/design/hebe/skills/solo-design",
+          "deterministicToolDir": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling",
+          "toolPaths": {
+            "applyHtmlHeadContract": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs",
+            "recordDispatchCompletion": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs",
+            "buildPageDispatchManifest": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/build-page-dispatch-manifest.mjs",
+            "validateDesignWorkspace": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-design-workspace.mjs",
+            "validateFinishReadiness": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs",
+            "validateRestoreContract": "/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/validate-restore-contract.mjs"
+          },
+          "requiredForPageSubAgent": [
+            "applyHtmlHeadContract",
+            "recordDispatchCompletion"
+          ],
+          "pathInjection": "absolute",
+          "pathContract": "Do not use {SKILL_DIR} placeholders inside Page Sub-Agent packets; use toolPaths.* absolute paths.",
+          "commandTemplates": {
+            "recordDispatchCompletion": "node '/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/record-dispatch-completion.mjs' '/workspace/memoir-ios' --node-id='page-detail' --html-src='pages/detail.html' --status=completed --changed-files=<comma-separated-project-relative-files> --trace-digest=<main-agent-runtime-trace-digest> --tool-ledger-json=<tool-ledger-json-or-file>"
+          }
+        },
+        "cssFilePath": "/workspace/memoir-ios/colors_and_type.css",
+        "htmlFilePath": "/workspace/memoir-ios/pages/detail.html",
+        "brandPrefix": "memoir",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": "node '/data/user/builtin/design/hebe/skills/solo-design/shared-runtime/deterministic-tooling/apply-html-head-contract.mjs' '/workspace/memoir-ios/colors_and_type.css' '/workspace/memoir-ios/pages/detail.html' --title='回忆详情' --lang='zh-CN' --prefix='memoir'",
+        "headFillMode": "skeleton-first",
+        "viewportMode": "document-scroll",
+        "completionSchemaExpected": "full",
+        "restoreFields": null,
+        "restoreContractStatus": null,
+        "restoreCompactPacket": null,
+        "deterministicCommands": null,
+        "sourceAuthorityLock": null,
+        "preDispatchFileHashes": {
+          "memoir-ios.design": "89c6777f86b92ea47df27b19536d8ab71277e0844154d420365bb62ed65ec6e8"
+        },
+        "contextPreflight": {
+          "workflowPath": "intent-workflows/intent-project-complex-build/INTENT_WORKFLOW.md",
+          "requiredContextFiles": [
+            "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+            "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+            "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+            "delivery-quality/page-rendering-quality-gate.md",
+            "delivery-quality/design-artifact-validation.md",
+            "delivery-quality/delivery-evidence-contract.md",
+            "visual-experience/visual-experience-guidelines.md",
+            "visual-experience/visual-checkpoint-protocol.md"
+          ],
+          "optionalContextFiles": [],
+          "passed": true
+        },
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": true,
+          "appliesToThisPage": true,
+          "activeKey": "home",
+          "contractPresent": true,
+          "structurePresent": true,
+          "canonicalHtmlIncluded": true,
+          "canonicalHtmlSource": "sharedProjectShellContract.mobileNavigation.structure.canonicalHtmlByKey.home",
+          "structureHash": "ce040c35b954f1abf2fd2b87b3e45c92b987bd1dc48dd8021bd790c428e96bfd",
+          "missingFields": []
+        },
+        "persistedToSummary": true,
+        "taskQueryAudited": false,
+        "proofSource": "summary-only",
+        "largeWorkflowFilesInTaskQuery": null
+      },
+      {
+        "recorded_at": "2026-07-27T09:20:00.000Z",
+        "generatedBy": "main-agent-addition",
+        "packetType": "FreePagePacket",
+        "taskLinePresent": true,
+        "outputPathPresent": true,
+        "nodeId": "page-home-sort",
+        "htmlSrc": "pages/home-sort.html",
+        "allowedWritePaths": [
+          "pages/home-sort.html"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json"
+        ],
+        "cssFilePath": "/workspace/memoir-ios/colors_and_type.css",
+        "htmlFilePath": "/workspace/memoir-ios/pages/home-sort.html",
+        "brandPrefix": "memoir",
+        "aestheticsMode": "free-explore",
+        "toolDisciplineBlockPresent": true,
+        "fillHtmlHeadCommand": null,
+        "headFillMode": null,
+        "viewportMode": "app-shell",
+        "completionSchemaExpected": "compact",
+        "pageSliceOnly": true,
+        "requiredFieldsPresent": true,
+        "missingFields": [],
+        "fillHtmlHeadCommandValid": true,
+        "mobileNavigation": {
+          "required": true,
+          "appliesToThisPage": true,
+          "activeKey": "home",
+          "contractPresent": true,
+          "structurePresent": true,
+          "canonicalHtmlIncluded": true,
+          "canonicalHtmlSource": "sharedProjectShellContract.mobileNavigation.structure.canonicalHtmlByKey.home",
+          "structureHash": "ce040c35b954f1abf2fd2b87b3e45c92b987bd1dc48dd8021bd790c428e96bfd",
+          "missingFields": []
+        },
+        "persistedToSummary": true
+      }
+    ],
+    "readScopeLedger": [
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "intent-workflows/intent-project-complex-build/complex-page-runtime.md",
+        "reason": "page runtime guide",
+        "scopeClass": "page-runtime",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-07-27T09:10:15.172Z",
+        "nodeId": "page-home",
+        "htmlSrc": "pages/home.html"
+      },
+      {
+        "actor": "page-sub-agent",
+        "lane": "complex_html_page",
+        "path": "intent-workflows/intent-project-complex-build/complex-page-dispatch-contract.md",
+        "reason": "dispatch contract",
+        "scopeClass": "dispatch-contract",
+        "declaredBeforeRead": true,
+        "recordedAt": "2026-07-27T09:10:15.172Z",
+        "nodeId": "page-home",
+        "htmlSrc": "pages/home.html"
+      }
+    ],
+    "validationHistory": [
+      {
+        "reportPath": "validation-report.json",
+        "reportHash": "46d43c1ebcb497004cc2b355f4ed1ce254417ae3588f7e2da2ed4ffb39b63632",
+        "checkedAt": "2026-07-27T09:35:06.859Z",
+        "success": false,
+        "exitCode": 1,
+        "renderBlockingErrorCount": 2,
+        "repairPlanHints": [],
+        "errorSignatures": [
+          {
+            "errorClass": "artifact-readiness",
+            "normalized": "[design-file] Validation failed for .design file batch: ======================================== [FAIL] Validation failed ---------------------------------------- Found 12 issues: 1. [data[0].devMetadata.interactions[0].domId] must be a non-empty string 2. [data[0].devMetadata.interactions[0].targetPageId] must be a non-empty string 3. [data[0].devMetadata.interactions[1].domId] must be a non-empty string 4. [data[0].devMetadata.interactions[1].targetPageId] must be a non-empty string 5. [data[1].devMetadata.interactions[0].domId] must be a non-empty string 6. [data[1].devMetadata.interactions[0].targetPageId] must be a non-empty string 7. [data[1].devMetadata.interactions[1].domId] must be a non-empty string 8. [data[1].devMetadata.interactions[1].targetPageId] must be a non-empty string 9. [data[1].devMetadata.interactions[2].domId] must be a non-empty string 10. [data[1].devMetadata.interactions[2].targetPageId] must be a non-empty string 11. [data[2].devMetadata.interactions[0].domId] must be a non-empty string 12. [data[2].devMetadata.interactions[0].targetPageId] must be a non-empty string ========================================",
+            "signature": "940bb761b126ce50694e16f40404d44800bfc0fe612c6be55be5245c1834739e"
+          },
+          {
+            "errorClass": "dispatch-preflight-or-ownership",
+            "normalized": "[dispatch-changed-files] project.expectedDispatches[] is required when dispatchPreflightManifest[] exists",
+            "signature": "1863095a5236c379a633d22a8424261bfcde770ff9ab246147a2326cba87f6fd"
+          }
+        ],
+        "terminalState": null
+      }
+    ],
+    "validationRepairLedger": [
+      {
+        "failedReportPath": "validation-report.json",
+        "failedReportHash": "46d43c1ebcb497004cc2b355f4ed1ce254417ae3588f7e2da2ed4ffb39b63632",
+        "repairWorkflowReadPath": "intent-workflows/intent-project-mutation/main-agent-repair-workflow.md",
+        "repairStartedAt": "2026-07-27T09:35:41.137Z",
+        "repairEntryStatus": "started-awaiting-owner-batch-repair",
+        "ownerTriage": [
+          {
+            "owner": "main-agent",
+            "errorClass": "artifact-readiness",
+            "affectedFiles": [],
+            "repairScope": "repair_design_registration_or_file_reference_only",
+            "strategy": "read .design and affected file metadata only"
+          },
+          {
+            "owner": "main-agent",
+            "errorClass": "dispatch-preflight-or-ownership",
+            "affectedFiles": [],
+            "repairScope": "return_to_dispatch_preflight_gate",
+            "strategy": "read summary and dispatch contract only"
+          }
+        ],
+        "repairPlanHints": [],
+        "repairActions": [],
+        "revalidationReportPath": null,
+        "revalidationReportHash": null,
+        "revalidationSuccess": null,
+        "blockedReason": null
+      }
+    ],
+    "repairEntryEvidence": [
+      {
+        "failedReportPath": "validation-report.json",
+        "failedReportHash": "46d43c1ebcb497004cc2b355f4ed1ce254417ae3588f7e2da2ed4ffb39b63632",
+        "repairWorkflowReadPath": "intent-workflows/intent-project-mutation/main-agent-repair-workflow.md",
+        "repairStartedAt": "2026-07-27T09:35:41.137Z",
+        "ledgerIndex": 0,
+        "ownerTriageCount": 2,
+        "repairActionCount": 0,
+        "revalidationReportPath": null,
+        "revalidationReportHash": null,
+        "revalidationSuccess": null
+      }
+    ],
+    "expectedDispatches": [
+      {
+        "nodeId": "page-home",
+        "pageId": "page-home",
+        "targetPageId": "page-home",
+        "htmlSrc": "pages/home.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/home.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-ios",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-07-27T09:38:11.960Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-record",
+        "pageId": "page-record",
+        "targetPageId": "page-record",
+        "htmlSrc": "pages/record.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/record.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-ios",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-07-27T09:38:13.142Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-detail",
+        "pageId": "page-detail",
+        "targetPageId": "page-detail",
+        "htmlSrc": "pages/detail.html",
+        "packetType": "ComplexPagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/detail.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-ios",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-07-27T09:38:15.239Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-home-sort",
+        "pageId": "page-home-sort",
+        "targetPageId": "page-home-sort",
+        "htmlSrc": "pages/home-sort.html",
+        "packetType": "FreePagePacket",
+        "status": "completed",
+        "changedFiles": [
+          "pages/home-sort.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "main-agent-ios-sort-addition",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-07-27T09:25:00.000Z",
+        "source": "main-agent-direct"
+      }
+    ],
+    "mainAgentPostDispatchMutations": [
+      {
+        "path": "memoir-ios.design",
+        "reason": "register navigation interactions for page-home",
+        "owner": "main-agent",
+        "recordedAt": "2026-07-27T09:38:11.960Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "path": "memoir-ios.design",
+        "reason": "register navigation interactions for page-record",
+        "owner": "main-agent",
+        "recordedAt": "2026-07-27T09:38:13.142Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "path": "memoir-ios.design",
+        "reason": "register navigation interactions for page-detail",
+        "owner": "main-agent",
+        "recordedAt": "2026-07-27T09:38:15.239Z",
+        "source": "record-dispatch-completion.mjs"
+      }
+    ]
+  },
+  "designSource": {
+    "operatingMode": "free-explore",
+    "cssFilePath": "/workspace/memoir-ios/colors_and_type.css",
+    "brandPrefix": "memoir",
+    "styleConstraints": {
+      "radiusMax": 16,
+      "staticShadowAlphaMax": 0.05
+    }
+  },
+  "pages": [
+    {
+      "nodeId": "page-home",
+      "htmlSrc": "pages/home.html",
+      "title": "首页",
+      "pageIndex": 1,
+      "deviceType": "mobile",
+      "viewportMode": "document-scroll",
+      "pageType": "information-dense",
+      "mobileNavigationActiveKey": "home",
+      "visualNorthStar": "温暖纸感的回忆时间轴：日期分组 + 每条回忆卡片含衬体标题、AI 摘要、时长与波形，浮于暖米色背景上",
+      "compositionPattern": "editorial timeline",
+      "continuityAnchors": [
+        "暖陶土主色 + 暖米墨中性色",
+        "衬体标题 + 无衬体正文",
+        "边框分隔卡片，克制阴影"
+      ],
+      "imagePlan": [
+        {
+          "filename": "hero-memory.jpg",
+          "role": "shared-brand",
+          "section": "hero",
+          "status": "generated"
+        }
+      ],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-record",
+      "htmlSrc": "pages/record.html",
+      "title": "录音中",
+      "pageIndex": 2,
+      "deviceType": "mobile",
+      "viewportMode": "document-scroll",
+      "pageType": "task-driven",
+      "mobileNavigationActiveKey": "record",
+      "visualNorthStar": "聚焦录音的核心时刻：大号陶土色声波可视化 + 实时时长 + AI 转写预览，底部暂停/完成按钮",
+      "compositionPattern": "centered focal action",
+      "continuityAnchors": [
+        "暖陶土主色 + 暖米墨中性色",
+        "衬体标题 + 无衬体正文",
+        "边框分隔卡片，克制阴影"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-detail",
+      "htmlSrc": "pages/detail.html",
+      "title": "回忆详情",
+      "pageIndex": 3,
+      "deviceType": "mobile",
+      "viewportMode": "document-scroll",
+      "pageType": "information-dense",
+      "mobileNavigationActiveKey": "home",
+      "visualNorthStar": "单篇回忆录阅读体验：衬体大标题 + 日期天气 + AI 整理的正文段落 + 原始语音回放卡片，编辑式留白",
+      "compositionPattern": "editorial article",
+      "continuityAnchors": [
+        "暖陶土主色 + 暖米墨中性色",
+        "衬体标题 + 无衬体正文",
+        "边框分隔卡片，克制阴影"
+      ],
+      "imagePlan": [
+        {
+          "filename": "hero-memory.jpg",
+          "role": "shared-brand",
+          "section": "detail",
+          "status": "reused"
+        }
+      ],
+      "chartsRequired": false
+    }
+  ],
+  "assets": [
+    {
+      "filename": "hero-memory.jpg",
+      "role": "shared-brand",
+      "status": "generated",
+      "owningPage": "shared",
+      "semanticDescription": "温暖纸感、钢笔与手写信件的回忆主视觉"
+    }
+  ],
+  "dispatchPreflightManifest": [
+    {
+      "recorded_at": "2026-07-27T09:20:00.000Z",
+      "packetType": "FreePagePacket",
+      "nodeId": "page-home-sort",
+      "htmlSrc": "pages/home-sort.html",
+      "cssFilePath": "/workspace/memoir-ios/colors_and_type.css",
+      "htmlFilePath": "/workspace/memoir-ios/pages/home-sort.html",
+      "brandPrefix": "memoir",
+      "aestheticsMode": "free-explore",
+      "toolDisciplineBlockPresent": true,
+      "fillHtmlHeadCommand": null,
+      "viewportMode": "app-shell",
+      "mobileNavigation": {
+        "required": true,
+        "appliesToThisPage": true,
+        "activeKey": "home",
+        "contractPresent": true,
+        "structurePresent": true,
+        "canonicalHtmlIncluded": true,
+        "canonicalHtmlSource": "sharedProjectShellContract.mobileNavigation.structure.canonicalHtmlByKey.home",
+        "missingFields": []
+      }
+    }
+  ],
+  "expectedDispatches": []
+}

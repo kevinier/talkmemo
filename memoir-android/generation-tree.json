@@ -1,0 +1,17 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-home", "page-record", "page-detail"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": ["body background", "app chrome", "bottom navigation", "type scale", "radius scale", "brand color usage"],
+    "privateRegions": [],
+    "mutableSlots": ["activeNavItem", "pageTitle"],
+    "status": "planned",
+    "children": [
+      { "nodeId": "gen-page-home", "kind": "page-leaf", "pageIds": ["page-home"], "output": "pages/home.html", "sharedRegions": [], "privateRegions": ["home timeline content"], "mutableSlots": ["activeNavItem", "pageTitle"], "status": "planned", "children": [] },
+      { "nodeId": "gen-page-record", "kind": "page-leaf", "pageIds": ["page-record"], "output": "pages/record.html", "sharedRegions": [], "privateRegions": ["recording interface content"], "mutableSlots": ["activeNavItem", "pageTitle"], "status": "planned", "children": [] },
+      { "nodeId": "gen-page-detail", "kind": "page-leaf", "pageIds": ["page-detail"], "output": "pages/detail.html", "sharedRegions": [], "privateRegions": ["memory detail content"], "mutableSlots": ["activeNavItem", "pageTitle"], "status": "planned", "children": [] }
+    ]
+  }
+}

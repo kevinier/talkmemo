@@ -1,0 +1,491 @@
+{
+  "data": [
+    {
+      "id": "page-home",
+      "title": "首页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785143169588,
+      "canvasData": {
+        "x": 309,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home.html",
+        "interactions": [
+          {
+            "domId": "start-record",
+            "type": "navigate",
+            "targetPageId": "page-record"
+          },
+          {
+            "domId": "memo-1",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          },
+          {
+            "domId": "sort-by-memoir-time",
+            "type": "navigate",
+            "targetPageId": "page-home-sort"
+          },
+          {
+            "domId": "nav-tab-library",
+            "type": "navigate",
+            "targetPageId": "page-library"
+          },
+          {
+            "domId": "nav-tab-me",
+            "type": "navigate",
+            "targetPageId": "page-me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-home-sort",
+      "title": "首页（按回忆时间排序）",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785151900000,
+      "canvasData": {
+        "x": 0,
+        "y": 1292,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home-sort.html",
+        "interactions": [
+          {
+            "domId": "start-record",
+            "type": "navigate",
+            "targetPageId": "page-record"
+          },
+          {
+            "domId": "memo-1",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          },
+          {
+            "domId": "sort-by-entry-time",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "nav-tab-library",
+            "type": "navigate",
+            "targetPageId": "page-library"
+          },
+          {
+            "domId": "nav-tab-me",
+            "type": "navigate",
+            "targetPageId": "page-me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-record",
+      "title": "录音中",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785143169588,
+      "canvasData": {
+        "x": 309,
+        "y": 1292,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/record.html",
+        "interactions": [
+          {
+            "domId": "back-home",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "cancel-record",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "finish-record",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-detail",
+      "title": "回忆详情",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785143169588,
+      "canvasData": {
+        "x": 0,
+        "y": 350,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/detail.html",
+        "interactions": [
+          {
+            "domId": "back-home",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "edit-memo",
+            "type": "navigate",
+            "targetPageId": "page-edit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-library",
+      "title": "文集",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785151700000,
+      "canvasData": {
+        "x": 309,
+        "y": 1642,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/library.html",
+        "interactions": [
+          {
+            "domId": "collection-1",
+            "type": "navigate",
+            "targetPageId": "page-library-detail"
+          },
+          {
+            "domId": "collection-2",
+            "type": "navigate",
+            "targetPageId": "page-library-detail"
+          },
+          {
+            "domId": "collection-3",
+            "type": "navigate",
+            "targetPageId": "page-library-detail"
+          },
+          {
+            "domId": "collection-4",
+            "type": "navigate",
+            "targetPageId": "page-library-detail"
+          },
+          {
+            "domId": "nav-tab-home",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "nav-tab-me",
+            "type": "navigate",
+            "targetPageId": "page-me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-library-detail",
+      "title": "文集详情",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785151700000,
+      "canvasData": {
+        "x": 0,
+        "y": 1766,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/library-detail.html",
+        "interactions": [
+          {
+            "domId": "back-library",
+            "type": "navigate",
+            "targetPageId": "page-library"
+          },
+          {
+            "domId": "memo-detail-1",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          },
+          {
+            "domId": "memo-detail-2",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          },
+          {
+            "domId": "memo-detail-3",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          },
+          {
+            "domId": "memo-detail-4",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-me",
+      "title": "我的",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785151700000,
+      "canvasData": {
+        "x": 309,
+        "y": 1992,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/me.html",
+        "interactions": [
+          {
+            "domId": "my-collections",
+            "type": "navigate",
+            "targetPageId": "page-library"
+          },
+          {
+            "domId": "notification-settings",
+            "type": "navigate",
+            "targetPageId": "page-settings"
+          },
+          {
+            "domId": "about",
+            "type": "navigate",
+            "targetPageId": "page-settings"
+          },
+          {
+            "domId": "nav-tab-home",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "nav-tab-library",
+            "type": "navigate",
+            "targetPageId": "page-library"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-settings",
+      "title": "设置",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785151700000,
+      "canvasData": {
+        "x": 0,
+        "y": 2116,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/settings.html",
+        "interactions": [
+          {
+            "domId": "back-me",
+            "type": "navigate",
+            "targetPageId": "page-me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-edit",
+      "title": "编辑回忆",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785151700000,
+      "canvasData": {
+        "x": 0,
+        "y": 916,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/edit.html",
+        "interactions": [
+          {
+            "domId": "back-detail",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          },
+          {
+            "domId": "save-edit",
+            "type": "navigate",
+            "targetPageId": "page-detail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "回忆主视觉",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1785143169588,
+      "canvasData": {
+        "x": 0,
+        "y": 3892
+      },
+      "devMetadata": {
+        "imageSrc": "assets/hero-memory.jpg"
+      }
+    },
+    {
+      "id": "page-home-empty",
+      "title": "空首页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785155400000,
+      "canvasData": {
+        "x": 0,
+        "y": 3516,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home-empty.html",
+        "interactions": [
+          {
+            "domId": "start-record",
+            "type": "navigate",
+            "targetPageId": "page-record"
+          },
+          {
+            "domId": "nav-tab-library",
+            "type": "navigate",
+            "targetPageId": "page-library"
+          },
+          {
+            "domId": "nav-tab-me",
+            "type": "navigate",
+            "targetPageId": "page-me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-library-empty",
+      "title": "空文集",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785155400000,
+      "canvasData": {
+        "x": 0,
+        "y": 3166,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/library-empty.html",
+        "interactions": [
+          {
+            "domId": "create-collection",
+            "type": "navigate",
+            "targetPageId": "page-library"
+          },
+          {
+            "domId": "nav-tab-home",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "nav-tab-me",
+            "type": "navigate",
+            "targetPageId": "page-me"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-onboarding",
+      "title": "首次使用引导",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785155400000,
+      "canvasData": {
+        "x": 0,
+        "y": 2816,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/onboarding.html",
+        "interactions": [
+          {
+            "domId": "skip-onboarding",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "start-using",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-transcribing",
+      "title": "AI 转写中",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785155400000,
+      "canvasData": {
+        "x": 0,
+        "y": 2466,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/transcribing.html",
+        "interactions": [
+          {
+            "domId": "back-home",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-error",
+      "title": "错误提示",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785155400000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/error.html",
+        "interactions": [
+          {
+            "domId": "back-home",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "retry",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          },
+          {
+            "domId": "back-home-btn",
+            "type": "navigate",
+            "targetPageId": "page-home"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "mobile",
+    "projectName": "回忆录 · iOS 版"
+  }
+}

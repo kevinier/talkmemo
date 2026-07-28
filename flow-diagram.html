@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回忆录 App — 用户交互流程图</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #fbf8f3;
+    color: #1a160f;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 40px 48px 60px;
+    min-width: 1200px;
+  }
+
+  /* ---- Header ---- */
+  .header { text-align: center; margin-bottom: 48px; }
+  .header h1 {
+    font-family: Georgia, "Noto Serif SC", serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a160f;
+    letter-spacing: 1px;
+  }
+  .header .sub {
+    font-size: 14px;
+    color: #9a8a72;
+    margin-top: 6px;
+  }
+
+  /* ---- Swim Lane ---- */
+  .lane {
+    border-radius: 12px;
+    padding: 24px 28px 20px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .lane-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .lane-1 { background: #f0faf0; }
+  .lane-1 .lane-title { color: #2e7d32; }
+  .lane-2 { background: #f0f4fa; }
+  .lane-2 .lane-title { color: #1565c0; }
+  .lane-3 { background: #faf8f0; }
+  .lane-3 .lane-title { color: #e65100; }
+  .lane-4 { background: #f4f0fa; }
+  .lane-4 .lane-title { color: #7b1fa2; }
+
+  /* ---- Flow row (flex-wrap) ---- */
+  .flow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+  }
+  .flow-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+  }
+  .flow-group + .flow-group { margin-top: 8px; }
+
+  /* ---- Node ---- */
+  .node {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid #d9ccb5;
+    border-radius: 8px;
+    width: 110px;
+    height: 40px;
+    font-size: 13px;
+    color: #1a160f;
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .node-core {
+    width: 140px;
+    height: 48px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid #b85c33;
+    background: #fbf3ee;
+  }
+  .node-start {
+    border-radius: 9999px;
+    background: #b85c33;
+    border-color: #b85c33;
+    color: #fff;
+    font-weight: 600;
+  }
+  .node-error {
+    border-color: #a8442f;
+    color: #a8442f;
+    font-weight: 600;
+  }
+
+  /* ---- Arrow (connector between nodes) ---- */
+  .arrow {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    margin: 0 4px;
+    height: 40px;
+  }
+  .arrow svg { display: block; }
+
+  .arrow-label {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: #9a8a72;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* ---- Vertical connector ---- */
+  .v-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0 12px;
+  }
+  .v-connector svg { display: block; }
+  .v-connector .arrow-label {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    font-size: 10px;
+    color: #9a8a72;
+    margin-bottom: -2px;
+  }
+
+  /* ---- Cross-lane reference ---- */
+  .ref-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px dashed #9a8a72;
+    border-radius: 8px;
+    padding: 0 12px;
+    height: 36px;
+    font-size: 12px;
+    color: #6b5e4a;
+    background: rgba(255,255,255,0.6);
+    flex-shrink: 0;
+  }
+  .ref-badge strong { color: #1a160f; font-weight: 600; }
+
+  /* ---- Lane subtitle ---- */
+  .lane-subtitle {
+    font-size: 11px;
+    color: #9a8a72;
+    margin-bottom: 12px;
+  }
+
+  /* ---- Break utility ---- */
+  .spacer { flex-basis: 100%; height: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<div class="header">
+  <h1>回忆录 App — 用户交互流程图</h1>
+  <p class="sub">共 19 个页面 · iOS + Android 双平台</p>
+</div>
+
+<!-- ============ Lane 1: 核心流程 ============ -->
+<div class="lane lane-1">
+  <div class="lane-title">区域 1：核心流程</div>
+  <div class="flow-group">
+
+    <!-- 首次使用 → 引导页 -->
+    <div class="node node-start">首次使用</div>
+    <div class="arrow">
+      <span class="arrow-label">开始使用</span>
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <!-- 引导页 → 首页 -->
+    <div class="node">引导页</div>
+    <div class="arrow">
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <!-- 首页 (core) -->
+    <div class="node node-core">首页</div>
+    <div class="arrow">
+      <span class="arrow-label">麦克风</span>
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <!-- 录音中 → AI转写中 -->
+    <div class="node">录音中</div>
+    <div class="arrow">
+      <span class="arrow-label">完成</span>
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <!-- AI转写中 -->
+    <div class="node">AI转写中</div>
+    <div class="arrow">
+      <span class="arrow-label">转写完成</span>
+      <svg width="60" height="14" viewBox="0 0 60 14"><path d="M0 7 L50 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="48,3 56,7 48,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <!-- 回忆详情 -->
+    <div class="node">回忆详情</div>
+    <div class="arrow">
+      <span class="arrow-label">编辑</span>
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <!-- 编辑回忆 -->
+    <div class="node">编辑回忆</div>
+
+  </div>
+
+  <!-- Second row: 回退 + 错误分支 -->
+  <div class="flow-group" style="margin-top:12px;">
+
+    <!-- 录音中 取消 → 首页 (dashed back) -->
+    <div style="display:flex;align-items:center;gap:0;margin-right:32px;">
+      <span style="font-size:11px;color:#9a8a72;">录音中</span>
+      <svg width="90" height="32" viewBox="0 0 90 32">
+        <path d="M4 8 Q48 8 48 20 Q48 28 86 28" stroke="#9a8a72" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+        <polygon points="82,24 90,28 82,32" fill="#9a8a72"/>
+        <text x="22" y="6" font-size="10" fill="#9a8a72" text-anchor="middle">取消</text>
+      </svg>
+      <span style="font-size:11px;color:#9a8a72;">首页</span>
+    </div>
+
+    <!-- AI转写中 失败 → 错误提示 → 首页 -->
+    <div style="display:flex;align-items:center;gap:0;">
+      <span style="font-size:11px;color:#a8442f;">AI转写中</span>
+      <svg width="100" height="32" viewBox="0 0 100 32">
+        <path d="M4 8 Q52 8 52 20 Q52 28 96 28" stroke="#a8442f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+        <polygon points="92,24 100,28 92,32" fill="#a8442f"/>
+        <text x="28" y="6" font-size="10" fill="#a8442f" text-anchor="middle">失败</text>
+      </svg>
+      <div class="node node-error">错误提示</div>
+      <div class="arrow">
+        <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+      </div>
+      <span style="font-size:11px;color:#9a8a72;">首页</span>
+    </div>
+
+    <!-- 编辑回忆 保存 → 回忆详情 -->
+    <div style="display:flex;align-items:center;gap:0;margin-left:32px;">
+      <span style="font-size:11px;color:#9a8a72;">编辑回忆</span>
+      <svg width="100" height="32" viewBox="0 0 100 32">
+        <path d="M96 8 Q52 8 52 20 Q52 28 8 28" stroke="#9a8a72" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+        <polygon points="12,24 4,28 12,32" fill="#9a8a72"/>
+        <text x="72" y="6" font-size="10" fill="#9a8a72" text-anchor="middle">保存</text>
+      </svg>
+      <span style="font-size:11px;color:#9a8a72;">回忆详情</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ Lane 2: 文集系统 ============ -->
+<div class="lane lane-2">
+  <div class="lane-title">区域 2：文集系统</div>
+  <div class="flow-group">
+
+    <div class="ref-badge"><strong>首页</strong> ← 引用区域1</div>
+    <div class="arrow">
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <div class="node">文集列表</div>
+    <div class="arrow">
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <div class="node">文集详情</div>
+    <div class="arrow">
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <div class="ref-badge"><strong>回忆详情</strong> ← 引用区域1</div>
+
+  </div>
+
+  <div class="flow-group" style="margin-top:12px;">
+    <div style="display:flex;align-items:center;gap:0;">
+      <span style="font-size:11px;color:#9a8a72;">文集列表</span>
+      <svg width="100" height="32" viewBox="0 0 100 32">
+        <path d="M4 8 Q52 8 52 20 Q52 28 96 28" stroke="#9a8a72" stroke-width="1.5"/><polygon points="92,24 100,28 92,32" fill="#9a8a72"/>
+        <text x="28" y="6" font-size="10" fill="#9a8a72" text-anchor="middle">创建</text>
+      </svg>
+      <div class="node">文集编辑</div>
+      <div class="arrow">
+        <svg width="60" height="14" viewBox="0 0 60 14"><path d="M0 7 L50 7" stroke="#9a8a72" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><polygon points="48,3 56,7 48,11" fill="#9a8a72"/></svg>
+      </div>
+      <span style="font-size:11px;color:#9a8a72;margin-right:4px;">保存</span>
+      <svg width="60" height="32" viewBox="0 0 60 32">
+        <path d="M56 8 Q30 8 30 20 Q30 28 8 28" stroke="#9a8a72" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+        <polygon points="12,24 4,28 12,32" fill="#9a8a72"/>
+      </svg>
+      <span style="font-size:11px;color:#9a8a72;">文集列表</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Lane 3: 搜索与分享 ============ -->
+<div class="lane lane-3">
+  <div class="lane-title">区域 3：搜索与分享</div>
+  <div class="flow-group">
+
+    <div class="ref-badge"><strong>首页</strong> ← 引用区域1</div>
+    <div class="arrow">
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <div class="node">搜索页</div>
+    <div class="arrow">
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <div class="ref-badge"><strong>回忆详情</strong> ← 引用区域1</div>
+
+  </div>
+
+  <div class="flow-group" style="margin-top:12px;">
+    <div style="display:flex;align-items:center;gap:0;">
+      <span style="font-size:11px;color:#9a8a72;">回忆详情</span>
+      <svg width="100" height="32" viewBox="0 0 100 32">
+        <path d="M4 8 Q52 8 52 20 Q52 28 96 28" stroke="#9a8a72" stroke-width="1.5"/><polygon points="92,24 100,28 92,32" fill="#9a8a72"/>
+      </svg>
+      <div class="node">分享导出</div>
+
+      <span style="font-size:11px;color:#9a8a72;margin-left:32px;">回忆详情</span>
+      <svg width="100" height="32" viewBox="0 0 100 32">
+        <path d="M4 8 Q52 8 52 20 Q52 28 96 28" stroke="#9a8a72" stroke-width="1.5"/><polygon points="92,24 100,28 92,32" fill="#9a8a72"/>
+      </svg>
+      <div class="node">媒体预览</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Lane 4: 个人中心 ============ -->
+<div class="lane lane-4">
+  <div class="lane-title">区域 4：个人中心</div>
+  <div class="flow-group">
+
+    <div class="ref-badge"><strong>首页</strong> ← 引用区域1</div>
+    <div class="arrow">
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <div class="node">我的</div>
+    <div class="arrow">
+      <svg width="48" height="14" viewBox="0 0 48 14"><path d="M0 7 L38 7" stroke="#9a8a72" stroke-width="1.5"/><polygon points="36,3 44,7 36,11" fill="#9a8a72"/></svg>
+    </div>
+
+    <div class="node">设置</div>
+
+  </div>
+
+  <div class="flow-group" style="margin-top:12px;">
+    <div style="display:flex;align-items:center;gap:0;">
+      <span style="font-size:11px;color:#9a8a72;">我的</span>
+      <svg width="100" height="32" viewBox="0 0 100 32">
+        <path d="M4 8 Q52 8 52 20 Q52 28 96 28" stroke="#9a8a72" stroke-width="1.5"/><polygon points="92,24 100,28 92,32" fill="#9a8a72"/>
+      </svg>
+      <div class="node">存储管理</div>
+
+      <span style="font-size:11px;color:#9a8a72;margin-left:32px;">我的</span>
+      <svg width="100" height="32" viewBox="0 0 100 32">
+        <path d="M4 8 Q52 8 52 20 Q52 28 96 28" stroke="#9a8a72" stroke-width="1.5"/><polygon points="92,24 100,28 92,32" fill="#9a8a72"/>
+      </svg>
+      <div class="ref-badge"><strong>文集列表</strong> ← 引用区域2</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
